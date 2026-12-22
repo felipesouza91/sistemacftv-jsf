@@ -1,15 +1,16 @@
 package com.felipe.view;
 
-import javax.faces.application.FacesMessage;
-import javax.faces.bean.ManagedBean;
-import javax.faces.context.FacesContext;
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
+
 
 import com.felipe.util.FacesUtil;
 import com.felipe.util.Repositorios;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
 
-@ManagedBean
+@ApplicationScoped
 public class SegurancaBean {
 
 	private Repositorios rep = new Repositorios();
@@ -23,7 +24,7 @@ public class SegurancaBean {
 			this.getRequest().login(nomeUsuario, senha);
 			return "Home?Faces-redirect=true";
 		} catch (ServletException e) {
-			FacesUtil.addMensagem("loginError",FacesMessage.SEVERITY_ERROR, "Usuário ou senha invalido! Tenten novamente");
+			FacesUtil.addMensagem("loginError", FacesMessage.SEVERITY_ERROR, "Usuário ou senha invalido! Tenten novamente");
 			return null;
 		}
 	}

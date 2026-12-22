@@ -1,13 +1,14 @@
 package com.felipe.converter;
 
-import javax.faces.component.UIComponent;
-import javax.faces.context.FacesContext;
-import javax.faces.convert.Converter;
-import javax.faces.convert.FacesConverter;
+
 
 import com.felipe.model.Cidade;
 import com.felipe.repository.CidadeRepository;
 import com.felipe.util.Repositorios;
+import jakarta.faces.component.UIComponent;
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.convert.Converter;
+import jakarta.faces.convert.FacesConverter;
 
 @FacesConverter(forClass = Cidade.class)
 public class CidadeConverter implements Converter {

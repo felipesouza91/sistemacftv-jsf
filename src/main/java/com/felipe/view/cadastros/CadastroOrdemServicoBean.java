@@ -3,10 +3,7 @@ package com.felipe.view.cadastros;
 import java.util.Calendar;
 import java.util.List;
 
-import javax.annotation.PostConstruct;
-import javax.faces.application.FacesMessage;
-import javax.faces.bean.ManagedBean;
-import javax.faces.bean.ViewScoped;
+
 
 import com.felipe.model.Cliente;
 import com.felipe.model.MotivoOs;
@@ -15,8 +12,10 @@ import com.felipe.model.PrioridadeOs;
 import com.felipe.repository.OrdemServicoRepository;
 import com.felipe.util.FacesUtil;
 import com.felipe.util.Repositorios;
+import jakarta.annotation.PostConstruct;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.view.ViewScoped;
 
-@ManagedBean
 @ViewScoped
 public class CadastroOrdemServicoBean {
 

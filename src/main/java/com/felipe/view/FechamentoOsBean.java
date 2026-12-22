@@ -2,9 +2,6 @@ package com.felipe.view;
 
 import java.util.Calendar;
 
-import javax.faces.application.FacesMessage;
-import javax.faces.bean.ManagedBean;
-import javax.faces.bean.ViewScoped;
 
 import com.felipe.model.FechamentoOs;
 import com.felipe.model.OrdemServico;
@@ -12,8 +9,12 @@ import com.felipe.repository.FechamentoOsRepository;
 import com.felipe.util.FacesUtil;
 import com.felipe.util.Repositorios;
 
-@ManagedBean
+import jakarta.faces.annotation.FacesConfig;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.view.ViewScoped;
+
 @ViewScoped
+@FacesConfig
 public class FechamentoOsBean {
 
 	private OrdemServico os;

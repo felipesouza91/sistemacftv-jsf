@@ -3,10 +3,7 @@ package com.felipe.view.cadastros;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
-import javax.annotation.PostConstruct;
-import javax.faces.application.FacesMessage;
-import javax.faces.bean.ManagedBean;
-import javax.faces.bean.ViewScoped;
+
 import com.felipe.model.Bairro;
 import com.felipe.model.Cidade;
 import com.felipe.model.Cliente;
@@ -18,8 +15,11 @@ import com.felipe.repository.ClienteRepository;
 import com.felipe.repository.OrdemServicoRepository;
 import com.felipe.util.FacesUtil;
 import com.felipe.util.Repositorios;
+import jakarta.annotation.PostConstruct;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.view.ViewScoped;
 
-@ManagedBean
+
 @ViewScoped
 public class CadastroClienteBean implements Serializable {
 

@@ -10,52 +10,77 @@
   <name>com.felipe.cftv</name>
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.source>1.8</maven.compiler.source>
-    <maven.compiler.target>1.8</maven.compiler.target>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+    <complier-plugin.verion>3.13.0</complier-plugin.verion>
+    <war-plugin.version>3.4.0</war-plugin.version>
     <failOnMissingWebXml>false</failOnMissingWebXml> 
+    <jakartaee-api.version>11.0.0</jakartaee-api.version>
   </properties>
 
   <dependencies>
 
     <!-- Mojarra (Implementação JSF 2) -->
-    <dependency>
-      <groupId>org.glassfish</groupId>
-      <artifactId>javax.faces</artifactId>
-      <version>2.2.8</version>
-      <scope>compile</scope>
+	<dependency>
+      	<groupId>jakarta.platform</groupId>
+      	<artifactId>jakarta.jakartaee-web-api</artifactId>
+      	<version>${jakartaee-api.version}</version>
+      	<scope>compile</scope>
     </dependency>
-    <dependency>
-      <groupId>javax.faces</groupId>
-      <artifactId>javax.faces-api</artifactId>
-      <version>2.2</version>
-      <scope>provided</scope>
-    </dependency>
-    <dependency>
-      <groupId>javax</groupId>
-      <artifactId>javaee-api</artifactId>
-      <version>6.0</version>
-      <scope>provided</scope>
-    </dependency>
+	<dependency>
+	    <groupId>org.glassfish</groupId>
+	    <artifactId>jakarta.faces</artifactId>
+	    <version>4.1.23</version>
+	    <scope>compile</scope>
+	</dependency>
+	<dependency>
+	    <groupId>org.jboss.weld.servlet</groupId>
+	    <artifactId>weld-servlet-shaded</artifactId>
+	    <version>4.0.0.Final</version>
+	    <scope>compile</scope>
+	</dependency>
+	<dependency>
+	    <groupId>jakarta.servlet.jsp.jstl</groupId>
+	    <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+	    <version>2.0.0</version>
+	    <scope>compile</scope>
+	</dependency>
+				
     <dependency>
       <groupId>org.hibernate</groupId>
       <artifactId>hibernate-core</artifactId>
       <version>5.4.14.Final</version>
     </dependency>
+    
     <dependency>
       <groupId>org.hibernate</groupId>
       <artifactId>hibernate-entitymanager</artifactId>
       <version>5.4.14.Final</version>
     </dependency>
+    
     <dependency>
       <groupId>org.hibernate</groupId>
       <artifactId>hibernate-c3p0</artifactId>
       <version>5.4.14.Final</version>
     </dependency>
-
+    
+    <dependency> <!-- Optional, only when <f:validateBean> or <f:validateWholeBean> is used. -->
+      <groupId>org.hibernate.validator</groupId>
+      <artifactId>hibernate-validator</artifactId>
+      <version>9.2.0.Final</version>
+    </dependency>
+    
     <dependency>
       <groupId>mysql</groupId>
       <artifactId>mysql-connector-java</artifactId>
       <version>8.0.22</version>
+      <scope>compile</scope>
+    </dependency>
+    
+    <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <version>42.7.15</version>
       <scope>compile</scope>
     </dependency>
 
@@ -63,6 +88,18 @@
 
   <build>
     <finalName>sistema</finalName>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>${complier-plugin.verion}</version>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-war-plugin</artifactId>
+        <version>${war-plugin.version}</version>
+      </plugin>
+    </plugins>
   </build>
 
   

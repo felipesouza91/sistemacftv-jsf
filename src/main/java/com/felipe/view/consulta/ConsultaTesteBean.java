@@ -4,17 +4,14 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.annotation.PostConstruct;
-import javax.faces.bean.ManagedBean;
-import javax.faces.bean.ViewScoped;
-
 import com.felipe.model.Dvr;
 import com.felipe.model.VerificacaoGravacao;
 import com.felipe.repository.DvrRepository;
 import com.felipe.repository.VerificacaoGravacaoRepository;
 import com.felipe.util.Repositorios;
+import jakarta.annotation.PostConstruct;
+import jakarta.faces.view.ViewScoped;
 
-@ManagedBean
 @ViewScoped
 public class ConsultaTesteBean implements Serializable {
 

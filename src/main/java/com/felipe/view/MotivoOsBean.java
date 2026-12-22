@@ -2,18 +2,16 @@ package com.felipe.view;
 
 import java.util.List;
 
-import javax.annotation.PostConstruct;
-import javax.faces.application.FacesMessage;
-import javax.faces.application.FacesMessage.Severity;
-import javax.faces.bean.ManagedBean;
-import javax.faces.bean.ViewScoped;
+
 
 import com.felipe.model.MotivoOs;
 import com.felipe.repository.MontivoOsRepository;
 import com.felipe.util.FacesUtil;
 import com.felipe.util.Repositorios;
+import jakarta.annotation.PostConstruct;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.view.ViewScoped;
 
-@ManagedBean
 @ViewScoped
 public class MotivoOsBean {
 
@@ -63,7 +61,7 @@ public class MotivoOsBean {
 	public void excluir() {
 		motivoOsDao = rep.getMotivoOss();
 		String msg;
-		Severity severity;
+		FacesMessage.Severity severity;
 		try {
 			motivoOsDao.excluir(this.motivoSelecionado);
 			msg = "Motivo de Ordem de Serviço excluido com sucesso";

@@ -1,15 +1,15 @@
 package com.felipe.converter;
 
-import javax.faces.component.UIComponent;
-import javax.faces.context.FacesContext;
-import javax.faces.convert.Converter;
-import javax.faces.convert.FacesConverter;
+
 
 import com.felipe.model.FechamentoOs;
 import com.felipe.repository.FechamentoOsRepository;
 import com.felipe.util.Repositorios;
+import jakarta.faces.component.UIComponent;
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.convert.Converter;
 
-@FacesConverter(forClass = FechamentoOs.class)
+@jakarta.faces.convert.FacesConverter(forClass = FechamentoOs.class)
 public class FechamentoOsConverter implements Converter {
 	private Repositorios rep = new Repositorios();
 

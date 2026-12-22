@@ -2,15 +2,14 @@ package com.felipe.view.consulta;
 
 import java.util.ArrayList;
 import java.util.List;
-import javax.faces.bean.ManagedBean;
-import javax.faces.bean.ViewScoped;
-import javax.faces.event.ValueChangeEvent;
+
 import com.felipe.model.PrivilegioUsuario;
 import com.felipe.model.Usuario;
 import com.felipe.repository.UsuarioRepository;
 import com.felipe.util.Repositorios;
+import jakarta.faces.event.ValueChangeEvent;
+import jakarta.faces.view.ViewScoped;
 
-@ManagedBean
 @ViewScoped
 public class ConsultaUsuarioBean {
 

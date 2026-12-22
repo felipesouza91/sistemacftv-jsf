@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html
   PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://java.sun.com/jsf/html"
-  xmlns:ui="http://java.sun.com/jsf/facelets" xmlns:f="http://java.sun.com/jsf/core" xmlns:b="http://bootsfaces.net/ui"
+<html 
+	xmlns:f="jakarta.faces.core"
+    xmlns:h="jakarta.faces.html"
+  	xmlns:ui="jakarta.faces.facelets" 
   lang="pt-BR">
 <h:head>
   <meta charset="utf-8" />
@@ -10,7 +12,7 @@
   <title>
     <ui:insert name="titulo">Finançeiro</ui:insert>
   </title>
-  <h:outputStylesheet library="vendors/bootstrap" name="bootstrap.min.css" position="last" />
+  <h:outputStylesheet library="vendors" name="/bootstrap/bootstrap.min.css" position="last" ></h:outputStylesheet>
   <h:outputStylesheet library="css" name="sistema.css" position="last" />
 
 </h:head>
@@ -27,11 +29,11 @@
     <span>Desenvolvidor por Felipe Souza Santana</span>
   </footer>
 
-  <h:outputScript library="vendors/feather" name="feather.min.js" position="last" />
-  <h:outputScript library="vendors/jquery" name="jquery-3.5.1.min.js" position="last" />
+  <h:outputScript library="vendors" name="/feather/feather.min.js" position="last" />
+  <h:outputScript library="vendors" name="/jquery/jquery-3.5.1.min.js" position="last" />
 
-  <h:outputScript library="vendors/bootstrap" name="popper.min.js" position="last" />
-  <h:outputScript library="vendors/bootstrap" name="bootstrap.min.js" position="last" />
+  <h:outputScript library="vendors" name="/bootstrap/popper.min.js" position="last" />
+  <h:outputScript library="vendors" name="/bootstrap/bootstrap.min.js" position="last" />
   <h:outputScript library="js" name="app.js" position="last" />
 
 </h:body>

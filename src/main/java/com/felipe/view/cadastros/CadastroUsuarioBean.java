@@ -1,16 +1,14 @@
 package com.felipe.view.cadastros;
 
-import javax.faces.application.FacesMessage;
-import javax.faces.bean.ManagedBean;
-import javax.faces.bean.ViewScoped;
 
 import com.felipe.model.PrivilegioUsuario;
 import com.felipe.model.Usuario;
 import com.felipe.repository.UsuarioRepository;
 import com.felipe.util.FacesUtil;
 import com.felipe.util.Repositorios;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.view.ViewScoped;
 
-@ManagedBean
 @ViewScoped
 public class CadastroUsuarioBean {
 

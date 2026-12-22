@@ -2,11 +2,7 @@ package com.felipe.view.cadastros;
 
 import java.util.List;
 
-import javax.faces.application.FacesMessage;
-import javax.faces.bean.ManagedBean;
-import javax.faces.bean.ViewScoped;
-import javax.faces.context.FacesContext;
-import javax.faces.event.ValueChangeEvent;
+
 
 import com.felipe.model.Cliente;
 import com.felipe.model.Dvr;
@@ -14,9 +10,12 @@ import com.felipe.model.TipoFabricante;
 import com.felipe.repository.DvrRepository;
 import com.felipe.util.FacesUtil;
 import com.felipe.util.Repositorios;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.event.ValueChangeEvent;
+import jakarta.faces.view.ViewScoped;
 
-@ManagedBean
-@ViewScoped
+@jakarta.faces.view.ViewScoped
 public class CadastroDvrBean {
 
 	private Repositorios rep = new Repositorios();

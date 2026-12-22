@@ -3,17 +3,16 @@ package com.felipe.view.consulta;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.annotation.PostConstruct;
-import javax.faces.bean.ManagedBean;
-import javax.faces.bean.ViewScoped;
+
 
 import com.felipe.model.Cliente;
 import com.felipe.model.Dvr;
 import com.felipe.repository.DvrRepository;
 import com.felipe.repository.StatusPortaRepository;
 import com.felipe.util.Repositorios;
+import jakarta.annotation.PostConstruct;
+import jakarta.faces.view.ViewScoped;
 
-@ManagedBean
 @ViewScoped
 public class ConsultaDvrBean {
 

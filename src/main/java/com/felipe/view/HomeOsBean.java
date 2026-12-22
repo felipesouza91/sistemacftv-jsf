@@ -2,13 +2,11 @@ package com.felipe.view;
 
 import java.util.List;
 
-import javax.faces.bean.ManagedBean;
-import javax.faces.bean.ViewScoped;
 
 import com.felipe.model.OrdemServico;
 import com.felipe.util.Repositorios;
+import jakarta.faces.view.ViewScoped;
 
-@ManagedBean
 @ViewScoped
 public class HomeOsBean {
 
