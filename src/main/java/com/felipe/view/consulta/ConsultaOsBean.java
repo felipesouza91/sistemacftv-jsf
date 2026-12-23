@@ -10,6 +10,7 @@ import com.felipe.model.Cliente;
 import com.felipe.model.MotivoOs;
 import com.felipe.model.OrdemServico;
 import com.felipe.model.PrioridadeOs;
+import com.felipe.repository.MontivoOsRepository;
 import com.felipe.repository.OrdemServicoRepository;
 import com.felipe.util.FacesUtil;
 import com.felipe.util.Repositorios;
@@ -17,17 +18,25 @@ import jakarta.annotation.PostConstruct;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.event.ValueChangeEvent;
 import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
+
 
 @ViewScoped
 public class ConsultaOsBean implements Serializable {
 
-	private Repositorios rep = new Repositorios();
+	private static final long serialVersionUID = 1L;
+
+	@Inject
+	private OrdemServicoRepository osDao;
+	
+	@Inject
+	private MontivoOsRepository motivoOsRespository;
 
 	private int tipoPequisa;
 
 	private String descricaoPesquisa;
 
-	private OrdemServicoRepository osDao;
 
 	private Cliente cliente;
 
@@ -53,7 +62,7 @@ public class ConsultaOsBean implements Serializable {
 
 	@PostConstruct
 	public void inicio() {
-		this.listMotivoOs = rep.getMotivoOss().getTodos();
+		this.listMotivoOs = motivoOsRespository.getTodos();
 	}
 
 	public List<OrdemServico> getListOs() {
@@ -61,7 +70,6 @@ public class ConsultaOsBean implements Serializable {
 		if (cliente == null) {
 			return listOs;
 		} else {
-			osDao = rep.getOs();
 			listOs = osDao.getTodosPorCliente(cliente);
 			if (listOs.isEmpty()) {
 				FacesUtil.addMensagem(FacesMessage.SEVERITY_ERROR, "Não foram encontradas ordens para o cliente selecionado");
@@ -72,7 +80,6 @@ public class ConsultaOsBean implements Serializable {
 	}
 
 	public void excluir() {
-		osDao = rep.getOs();
 		try {
 			osDao.excluir(osExcluir);
 			FacesUtil.addMensagem(FacesMessage.SEVERITY_INFO, "Ordem de Serviço excluida com sucesso");
@@ -83,7 +90,6 @@ public class ConsultaOsBean implements Serializable {
 	}
 
 	public void pesquisar() {
-		osDao = rep.getOs();
 		System.out.println(dataPesquisa);
 		if (this.dataPesquisa == null) {
 			if (tipoPequisa == 7) {

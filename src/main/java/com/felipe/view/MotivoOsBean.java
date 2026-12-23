@@ -1,5 +1,6 @@
 package com.felipe.view;
 
+import java.io.Serializable;
 import java.util.List;
 
 
@@ -11,19 +12,25 @@ import com.felipe.util.Repositorios;
 import jakarta.annotation.PostConstruct;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
 
+
+@Named
 @ViewScoped
-public class MotivoOsBean {
+public class MotivoOsBean implements Serializable {
 
-	private Repositorios rep = new Repositorios();
+	private static final long serialVersionUID = 1L;
+
+	@Inject
+	private MontivoOsRepository motivoOsDao;
+
 	private MotivoOs motivoOs = new MotivoOs();
 	private MotivoOs motivoSelecionado = new MotivoOs();
 	private List<MotivoOs> listMotivoOs;
-	private MontivoOsRepository motivoOsDao;
 
 	@PostConstruct
 	public void inicio() {
-		motivoOsDao = rep.getMotivoOss();
 		listMotivoOs = motivoOsDao.getTodos();
 	}
 
@@ -48,7 +55,6 @@ public class MotivoOsBean {
 	}
 
 	public void salvar() {
-		motivoOsDao = rep.getMotivoOss();
 
 		motivoOsDao.salvar(motivoOs);
 
@@ -59,7 +65,6 @@ public class MotivoOsBean {
 	}
 
 	public void excluir() {
-		motivoOsDao = rep.getMotivoOss();
 		String msg;
 		FacesMessage.Severity severity;
 		try {

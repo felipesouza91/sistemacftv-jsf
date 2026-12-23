@@ -2,28 +2,43 @@ package com.felipe.view;
 
 
 
+import java.io.Serializable;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.HexFormat;
+
 import com.felipe.util.FacesUtil;
 import com.felipe.util.Repositorios;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
+import jakarta.security.enterprise.identitystore.Pbkdf2PasswordHash;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 
+@Named
 @ApplicationScoped
-public class SegurancaBean {
+public class SegurancaBean implements Serializable {
 
-	private Repositorios rep = new Repositorios();
+	private static final long serialVersionUID = 1L;
+
 
 	private String nomeUsuario;
 	private String senha;
-
+	
+	
 	public String logar() {
 
 		try {
-			this.getRequest().login(nomeUsuario, senha);
+			MessageDigest md = MessageDigest.getInstance("SHA-512");
+	        byte[] hash = md.digest(senha.getBytes(StandardCharsets.UTF_8));
+	        String encodePassword=  HexFormat.of().formatHex(hash);
+			this.getRequest().login(nomeUsuario, encodePassword);
 			return "Home?Faces-redirect=true";
-		} catch (ServletException e) {
+		} catch (ServletException | NoSuchAlgorithmException e) {
 			FacesUtil.addMensagem("loginError", FacesMessage.SEVERITY_ERROR, "Usuário ou senha invalido! Tenten novamente");
 			return null;
 		}

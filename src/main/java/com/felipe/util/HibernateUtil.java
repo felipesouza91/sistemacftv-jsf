@@ -1,15 +1,35 @@
 package com.felipe.util;
 
-import java.util.Properties;
-
-import javax.persistence.EntityManager;
-import javax.persistence.EntityManagerFactory;
-import javax.persistence.Persistence;
 
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.jpa.HibernatePersistenceConfiguration;
+import org.hibernate.tool.schema.Action;
 
+import com.felipe.model.Atendimento;
+import com.felipe.model.Bairro;
+import com.felipe.model.Cidade;
+import com.felipe.model.Cliente;
+import com.felipe.model.Contato;
+import com.felipe.model.Dvr;
+import com.felipe.model.FechamentoOs;
+import com.felipe.model.Modelo;
+import com.felipe.model.MotivoOs;
+import com.felipe.model.OrdemServico;
+import com.felipe.model.Porta;
+import com.felipe.model.StatusPortas;
+import com.felipe.model.Usuario;
+import com.felipe.model.VerificacaoGravacao;
+
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.inject.Produces;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.Persistence;
+import jakarta.persistence.PersistenceConfiguration;
+
+@ApplicationScoped
 public class HibernateUtil {
 
 	private static SessionFactory sessionFactory;
@@ -19,35 +39,39 @@ public class HibernateUtil {
 	private HibernateUtil() {
 	}
 
+	@Produces
 	private static EntityManager createEntityManager() {
-		if (entityManager == null ) {
-			String database = System.getenv("DATABASE_SOURCE") != null ? System.getenv("DATABASE_SOURCE") : "POSTGRESQL";
-			String dataBaseHost = System.getenv("DATABASE_HOST") != null ? System.getenv("DATABASE_HOST") : "localhost";
-			String dataBaseUser = System.getenv("DATABASE_USER") != null ? System.getenv("DATABASE_USER") : "root";
-			String dataBasePassword = System.getenv("DATABASE_PASSWORD") != null ? System.getenv("DATABASE_PASSWORD") : "1234";
+		if (entityManager == null) {
+			PersistenceConfiguration cfg = new HibernatePersistenceConfiguration("CFTV-PU")
+					.jdbcUrl("jdbc:postgresql://localhost:5432/sistema_cftv")
+					.jdbcUsername("docker")
+					.jdbcPassword("docker")
+					.managedClass(Atendimento.class)
+					.managedClass(Bairro.class)
+					.managedClass(Cidade.class)
+					.managedClass(Cliente.class)
+					.managedClass(Contato.class)
+					.managedClass(Dvr.class)
+					.managedClass(FechamentoOs.class)
+					.managedClass(Modelo.class)
+					.managedClass(MotivoOs.class)
+					.managedClass(OrdemServico.class)
+					.managedClass(Porta.class)
+					.managedClass(StatusPortas.class)
+					.managedClass(Usuario.class)
+					.managedClass(VerificacaoGravacao.class)
+					.property("jakarta.persistence.schema-generation.database.action", "UPDATE")
+					.property("hibernate.hbm2ddl.auto", "create");
 
-			String dataBaseUrl = database.equals("POSTGRESQL") ?
-					String.format("jdbc:postgresql://%s/databasecftv?createDatabaseIfNotExist=true", dataBaseHost) :
-					String.format("jdbc:mysql://%s/databasecftv?createDatabaseIfNotExist=true", dataBaseHost)  ;
-
-			String jdbcDriver =  database.equals("POSTGRESQL") ? "org.postgresql.Driver" : "com.mysql.cj.jdbc.Driver";
-
-			Properties properties = new Properties();
-
-			properties.setProperty("javax.persistence.jdbc.url", dataBaseUrl);
-			properties.setProperty("javax.persistence.jdbc.user", dataBaseUser);
-			properties.setProperty("javax.persistence.jdbc.password", dataBasePassword);
-			properties.setProperty("javax.persistence.jdbc.driver", jdbcDriver);
-
-			EntityManagerFactory entityManagerFactory = Persistence.createEntityManagerFactory("CFTV-PU", properties);
+			EntityManagerFactory entityManagerFactory = Persistence.createEntityManagerFactory(cfg);
 			entityManager = entityManagerFactory.createEntityManager();
 			return entityManager;
-		} 
+		}
 		return entityManager;
 	}
 
 	public static Session getSession() {
-		if(currentSession == null || !currentSession.isOpen() )  {
+		if (currentSession == null || !currentSession.isOpen()) {
 			Session session = createEntityManager().unwrap(Session.class);
 			sessionFactory = session.getSessionFactory();
 			try {
@@ -58,6 +82,6 @@ public class HibernateUtil {
 			}
 		}
 		return currentSession;
-		
+
 	}
 }

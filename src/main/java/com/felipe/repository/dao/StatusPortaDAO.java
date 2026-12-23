@@ -8,13 +8,18 @@ import com.felipe.model.Dvr;
 import com.felipe.model.StatusPortas;
 import com.felipe.repository.StatusPortaRepository;
 
+import jakarta.enterprise.context.ApplicationScoped;
+
 import org.hibernate.Session;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 
+@ApplicationScoped
 public class StatusPortaDAO implements StatusPortaRepository {
 
 	private Session session;
+	
+	public StatusPortaDAO() {}
 
 	public StatusPortaDAO(Session session) {
 		this.session = session;

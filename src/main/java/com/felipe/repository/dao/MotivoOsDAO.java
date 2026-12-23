@@ -7,9 +7,14 @@ import org.hibernate.criterion.Restrictions;
 import com.felipe.model.MotivoOs;
 import com.felipe.repository.MontivoOsRepository;
 
+import jakarta.enterprise.context.ApplicationScoped;
+
+@ApplicationScoped
 public class MotivoOsDAO implements MontivoOsRepository {
 
 	private Session session;
+	
+	public MotivoOsDAO() { }
 
 	public MotivoOsDAO(Session session) {
 		this.session = session;

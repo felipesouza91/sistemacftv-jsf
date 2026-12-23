@@ -1,5 +1,6 @@
 package com.felipe.view.cadastros;
 
+import java.io.Serializable;
 import java.util.Calendar;
 import java.util.List;
 
@@ -9,19 +10,28 @@ import com.felipe.model.Cliente;
 import com.felipe.model.MotivoOs;
 import com.felipe.model.OrdemServico;
 import com.felipe.model.PrioridadeOs;
+import com.felipe.repository.MontivoOsRepository;
 import com.felipe.repository.OrdemServicoRepository;
+import com.felipe.repository.dao.MotivoOsDAO;
 import com.felipe.util.FacesUtil;
 import com.felipe.util.Repositorios;
 import jakarta.annotation.PostConstruct;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
 
+@Named
 @ViewScoped
-public class CadastroOrdemServicoBean {
+public class CadastroOrdemServicoBean implements Serializable {
 
-	private Repositorios rep = new Repositorios();
+	private static final long serialVersionUID = 1L;
 
+	@Inject
 	private  OrdemServicoRepository osDao;
+	
+	@Inject
+	private MontivoOsRepository motivoOsRepository;
 
 	private Cliente cliente;
 
@@ -37,7 +47,7 @@ public class CadastroOrdemServicoBean {
 
 	@PostConstruct
 	public void inicio() {
-		listMotivo = rep.getMotivoOss().getTodos();
+		listMotivo = motivoOsRepository.getTodos();
 	}
 
 	public List<MotivoOs> getListMotivo() {
@@ -61,7 +71,6 @@ public class CadastroOrdemServicoBean {
 	}
 
 	public void salvar() {
-		osDao = rep.getOs();
 		this.ordemServico.setCliente(this.cliente);
 		osDao.salvar(this.ordemServico);
 

@@ -1,5 +1,6 @@
 package com.felipe.view;
 
+import java.io.Serializable;
 import java.util.Calendar;
 
 
@@ -12,24 +13,30 @@ import com.felipe.util.Repositorios;
 import jakarta.faces.annotation.FacesConfig;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
 
 @ViewScoped
 @FacesConfig
-public class FechamentoOsBean {
+public class FechamentoOsBean implements Serializable {
 
+	private static final long serialVersionUID = 1L;
+
+
+	
+	@Inject
+	private FechamentoOsRepository fechamentoDao;
+	
 	private OrdemServico os;
 
-	private FechamentoOsRepository fechamentoDao;
 
 	private FechamentoOs fechamento = new FechamentoOs(Calendar.getInstance().getTime());
 
-	private Repositorios rep = new Repositorios();
 
 	public void salvar() {
 
 		try {
 			this.os.setFechamento(this.fechamento);
-			fechamentoDao = rep.getFechamentoOs();
 			this.fechamento.setOs(this.os);
 
 			fechamentoDao.salvar(this.fechamento);

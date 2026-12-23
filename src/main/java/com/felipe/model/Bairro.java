@@ -2,12 +2,14 @@ package com.felipe.model;
 
 import java.io.Serializable;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.OneToOne;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
+
+
 
 @Entity
 public class Bairro implements Serializable {
@@ -20,6 +22,7 @@ public class Bairro implements Serializable {
 	private String nome;
 
 	@OneToOne
+	
 	@JoinColumn(name = "cidade", referencedColumnName = "id", nullable = false)
 	private Cidade cidade;
 

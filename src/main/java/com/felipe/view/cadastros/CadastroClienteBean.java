@@ -18,13 +18,25 @@ import com.felipe.util.Repositorios;
 import jakarta.annotation.PostConstruct;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
 
 
 @ViewScoped
 public class CadastroClienteBean implements Serializable {
 
-	Repositorios repositorio = new Repositorios();
+	@Inject
 	private ClienteRepository clienteDao;
+	
+	@Inject
+	private CidadeRepository cidadeRepository;
+	
+	@Inject
+	private BairroRepository bairroRepository;
+	
+	@Inject
+	private OrdemServicoRepository ordemDao ;
+	
 	private Cidade cidade;
 	private Cliente cliente = new Cliente();
 	private ArrayList<Bairro> listBairro = new ArrayList<Bairro>();
@@ -36,8 +48,7 @@ public class CadastroClienteBean implements Serializable {
 	@SuppressWarnings("unchecked")
 	@PostConstruct
 	public void init() {
-		CidadeRepository cidadeDao = repositorio.getCidade();
-		listCidade.addAll(cidadeDao.getTodos());
+		listCidade.addAll(cidadeRepository.getTodos());
 		preencheBairro();
 	}
 
@@ -66,17 +77,16 @@ public class CadastroClienteBean implements Serializable {
 	}
 
 	public void preencheBairro() {
-		BairroRepository bairroDAO = repositorio.getBairro();
+		
 		if (cidade != null) {
-			listBairro = (ArrayList<Bairro>) bairroDAO.getPorCidade(cidade);
+			listBairro = (ArrayList<Bairro>) bairroRepository.getPorCidade(cidade);
 		} else {
-			listBairro = (ArrayList<Bairro>) bairroDAO.getTodos();
+			listBairro = (ArrayList<Bairro>) bairroRepository.getTodos();
 		}
 
 	}
 
 	public void salvarCliente() {
-		clienteDao = repositorio.getCliente();
 		clienteDao.salvar(this.cliente);
 		FacesUtil.addMensagem(FacesMessage.SEVERITY_INFO, "Cadastrado com sucesso!");
 	}
@@ -114,7 +124,6 @@ public class CadastroClienteBean implements Serializable {
 
 	public void listarOrdens() {
 		if (cliente != null) {
-			OrdemServicoRepository ordemDao = repositorio.getOs();
 			listOrdens = ordemDao.getTodosPorCliente(cliente);
 		}
 

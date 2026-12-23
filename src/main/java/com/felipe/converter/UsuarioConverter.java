@@ -8,16 +8,17 @@ import jakarta.faces.component.UIComponent;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.convert.Converter;
 import jakarta.faces.convert.FacesConverter;
+import jakarta.inject.Inject;
 
 @FacesConverter(forClass = Usuario.class)
 public class UsuarioConverter implements Converter {
 
-	private Repositorios rep = new Repositorios();
+	@Inject
+	UsuarioRepository usuarioDao;
 
 	@Override
 	public Object getAsObject(FacesContext context, UIComponent componet, String value) {
 		Usuario retorno = null;
-		UsuarioRepository usuarioDao = rep.getUsuario();
 		if (value != null) {
 			retorno = usuarioDao.getPorCodigo(Integer.parseInt(value));
 		}

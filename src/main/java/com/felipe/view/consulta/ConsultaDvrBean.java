@@ -1,5 +1,6 @@
 package com.felipe.view.consulta;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,15 +13,26 @@ import com.felipe.repository.StatusPortaRepository;
 import com.felipe.util.Repositorios;
 import jakarta.annotation.PostConstruct;
 import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
+
 
 @ViewScoped
-public class ConsultaDvrBean {
+public class ConsultaDvrBean   implements Serializable {
 
-	private Repositorios rep = new Repositorios();
+	private static final long serialVersionUID = 1L;
+
+	
+	@Inject
+	private StatusPortaRepository statusPortasDao;
+	
+	@Inject
+	private DvrRepository dvrDao;
+	
 	private Cliente cliente;
 	private List<Dvr> listDvr = new ArrayList<Dvr>();
-	private DvrRepository dvrDao = rep.getDvr();
-	private StatusPortaRepository statusPortasDao;
+	
+	
 
 	@PostConstruct
 	public void init() {

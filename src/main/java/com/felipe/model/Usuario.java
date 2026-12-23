@@ -1,10 +1,13 @@
 package com.felipe.model;
 
+
 import java.io.Serializable;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
+
 import org.hibernate.annotations.ColumnTransformer;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
 
 @Entity
 public class Usuario implements Serializable {
@@ -17,8 +20,7 @@ public class Usuario implements Serializable {
 
 	private String nomeUsuario;
 
-	@ColumnTransformer(write = "AES_ENCRYPT(?,SHA2('password',512))",
-			read = "AES_DECRYPT(senha,SHA2('password',512))")
+	
 	private String senha;
 
 	private String privilegio;

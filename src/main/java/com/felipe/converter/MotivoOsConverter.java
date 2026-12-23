@@ -9,15 +9,17 @@ import jakarta.faces.component.UIComponent;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.convert.Converter;
 import jakarta.faces.convert.FacesConverter;
+import jakarta.inject.Inject;
 
 @FacesConverter(forClass = MotivoOs.class)
 public class MotivoOsConverter implements Converter {
-	private Repositorios repositorio = new Repositorios();
+	
+	@Inject
+	MontivoOsRepository motivoOsDao ;
 
 	@Override
 	public Object getAsObject(FacesContext context, UIComponent componet, String value) {
 		MotivoOs retorno = null;
-		MontivoOsRepository motivoOsDao = repositorio.getMotivoOss();
 		if (value != null && !value.equals("")) {
 			retorno = motivoOsDao.getPorCodigo(new Integer(value));
 		}

@@ -1,5 +1,6 @@
 package com.felipe.view.consulta;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -9,11 +10,16 @@ import com.felipe.repository.UsuarioRepository;
 import com.felipe.util.Repositorios;
 import jakarta.faces.event.ValueChangeEvent;
 import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
+
 
 @ViewScoped
-public class ConsultaUsuarioBean {
+public class ConsultaUsuarioBean  implements Serializable {
 
-	private Repositorios rep = new Repositorios();
+	private static final long serialVersionUID = 1L;
+
+	@Inject
 	private UsuarioRepository usuarioDao;
 	private ArrayList<Usuario> listUsuario = new ArrayList<Usuario>();
 	private Integer tipoPequisa;
@@ -27,7 +33,6 @@ public class ConsultaUsuarioBean {
 	}
 
 	public void buscar() {
-		usuarioDao = rep.getUsuario();
 
 		listUsuario = (ArrayList<Usuario>) usuarioDao.getPorFiltro(tipoPequisa, descricao);
 

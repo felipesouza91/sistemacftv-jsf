@@ -9,11 +9,13 @@ import jakarta.faces.component.UIComponent;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.convert.Converter;
 import jakarta.faces.convert.FacesConverter;
+import jakarta.inject.Inject;
 
 @FacesConverter(forClass = Cidade.class)
 public class CidadeConverter implements Converter {
-	private Repositorios repositorios = new Repositorios();
-	private CidadeRepository cidadeDao = repositorios.getCidade();
+	
+	@Inject
+	private CidadeRepository cidadeDao ;
 
 	@Override
 	public Object getAsObject(FacesContext context, UIComponent componet, String value) {

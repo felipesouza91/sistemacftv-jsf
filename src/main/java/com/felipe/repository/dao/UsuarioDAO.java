@@ -1,5 +1,6 @@
 package com.felipe.repository.dao;
 
+import java.io.Serializable;
 import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.criterion.MatchMode;
@@ -7,9 +8,16 @@ import org.hibernate.criterion.Restrictions;
 import com.felipe.model.Usuario;
 import com.felipe.repository.UsuarioRepository;
 
-public class UsuarioDAO implements UsuarioRepository {
+import jakarta.enterprise.context.ApplicationScoped;
 
+@ApplicationScoped
+public class UsuarioDAO implements UsuarioRepository, Serializable {
+
+	private static final long serialVersionUID = 1L;
+	
 	private Session session;
+	
+	public UsuarioDAO() {}
 
 	public UsuarioDAO(Session session) {
 		this.session = session;

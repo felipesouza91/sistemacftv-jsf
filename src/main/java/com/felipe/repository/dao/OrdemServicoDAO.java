@@ -3,28 +3,34 @@ package com.felipe.repository.dao;
 import java.util.Date;
 import java.util.List;
 
+import org.hibernate.Session;
+
 import com.felipe.model.Cliente;
 import com.felipe.model.MotivoOs;
 import com.felipe.model.OrdemServico;
 import com.felipe.repository.OrdemServicoRepository;
 
-import org.hibernate.Criteria;
-import org.hibernate.Session;
-import org.hibernate.criterion.Criterion;
-import org.hibernate.criterion.LogicalExpression;
-import org.hibernate.criterion.MatchMode;
-import org.hibernate.criterion.Restrictions;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 
+
+
+@ApplicationScoped
 public class OrdemServicoDAO implements OrdemServicoRepository {
 
-	private Session session;
+	@Inject
+	private EntityManager entityManager;
 
 	private static final String CLIENTE_TABLE_NAME = "cliente";
 
-
-	public OrdemServicoDAO(Session session) {
-		this.session = session;
-	}
+	
+	public OrdemServicoDAO() {}
 
 	@Override
 	public OrdemServico getPorCodigo(Integer id) {
@@ -147,19 +153,20 @@ public class OrdemServicoDAO implements OrdemServicoRepository {
 	@SuppressWarnings("unchecked")
 	@Override
 	public List<OrdemServico> getComPendencias() {
+		CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+		CriteriaQuery<OrdemServico> cq = cb.createQuery(OrdemServico.class);
+		Root<OrdemServico> root = cq.from(OrdemServico.class);
 
-		Criteria c = session.createCriteria(OrdemServico.class);
-		Criterion fechamento = Restrictions.isNull("fechamento");
-		Criterion prioridade = Restrictions.eq("prioridadeOs", "PRIORIDADE");
-		Criterion service = Restrictions.isNull(OrdemServico.CODIGO_SERVICE_COLUMN);
+		Predicate fechamentoIsNull = cb.isNull(root.get("fechamento"));
+		Predicate prioridadeMatches = cb.equal(root.get("prioridadeOs"), "PRIORIDADE");
+		Predicate serviceIsNull = cb.isNull(root.get(OrdemServico.CODIGO_SERVICE_COLUMN));
 
-		LogicalExpression or = Restrictions.or(service, prioridade);
-		LogicalExpression or2 = Restrictions.and(or, fechamento);
-		c.add(or2);
+		Predicate serviceOrPrioridade = cb.or(serviceIsNull, prioridadeMatches);
+		cq.select(root).where(cb.and(serviceOrPrioridade, fechamentoIsNull));
 
-		return c.list();
-
-	
+		List<OrdemServico> results = entityManager.createQuery(cq).getResultList();
+		System.out.print(results.size());
+		return results;
 	}
 
 }

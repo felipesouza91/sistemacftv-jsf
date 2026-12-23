@@ -8,13 +8,18 @@ import com.felipe.model.Dvr;
 import com.felipe.model.VerificacaoGravacao;
 import com.felipe.repository.VerificacaoGravacaoRepository;
 
+import jakarta.enterprise.context.ApplicationScoped;
+
 import org.hibernate.Session;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 
+@ApplicationScoped
 public class VerificacaoGravacaoDAO implements VerificacaoGravacaoRepository {
 
 	private Session session;
+	
+	public VerificacaoGravacaoDAO() {}
 
 	public VerificacaoGravacaoDAO(Session session) {
 		this.session = session;

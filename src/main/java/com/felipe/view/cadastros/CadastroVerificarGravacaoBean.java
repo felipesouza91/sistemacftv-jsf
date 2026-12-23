@@ -1,5 +1,6 @@
 package com.felipe.view.cadastros;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
@@ -12,18 +13,23 @@ import com.felipe.model.VerificacaoGravacao;
 import com.felipe.repository.DvrRepository;
 import com.felipe.repository.VerificacaoGravacaoRepository;
 import com.felipe.util.FacesUtil;
-import com.felipe.util.Repositorios;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Inject;
 import jakarta.servlet.http.HttpServletRequest;
 
 @ViewScoped
-public class CadastroVerificarGravacaoBean {
+public class CadastroVerificarGravacaoBean implements Serializable {
 
-	private Repositorios rep = new Repositorios();
+	private static final long serialVersionUID = 1L;
 
+	
+	@Inject
 	private VerificacaoGravacaoRepository testeDao;
+	
+	@Inject
+	private DvrRepository dvrRepository;
 
 	private VerificacaoGravacao teste = new VerificacaoGravacao(Calendar.getInstance().getTime());
 
@@ -35,7 +41,6 @@ public class CadastroVerificarGravacaoBean {
 		try {
 			teste.setUsuario(((HttpServletRequest) FacesContext.getCurrentInstance().getExternalContext().getRequest())
 					.getUserPrincipal().getName());
-			testeDao = rep.getVerificacaoGravacao();
 			testeDao.salvar(teste);
 			FacesUtil.addMensagem(FacesMessage.SEVERITY_INFO, "Testes salvo com sucesso");
 		} catch (Exception e) {
@@ -60,18 +65,10 @@ public class CadastroVerificarGravacaoBean {
 		return teste;
 	}
 
-	public Repositorios getRep() {
-		return rep;
-	}
-
-	public void setRep(Repositorios rep) {
-		this.rep = rep;
-	}
 
 	public List<Dvr> getListDvr() {
-		DvrRepository dvrdao = rep.getDvr();
 		if (cliente != null) {
-			listDvr.addAll(dvrdao.getTodosPorCliente(this.cliente));
+			listDvr.addAll(dvrRepository.getTodosPorCliente(this.cliente));
 		} else {
 			return Collections.emptyList();
 		}

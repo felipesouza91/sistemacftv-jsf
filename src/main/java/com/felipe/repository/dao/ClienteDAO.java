@@ -5,14 +5,19 @@ import java.util.List;
 import com.felipe.model.Cliente;
 import com.felipe.repository.ClienteRepository;
 
+import jakarta.enterprise.context.ApplicationScoped;
+
 import org.hibernate.Session;
 import org.hibernate.criterion.MatchMode;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 
+@ApplicationScoped
 public class ClienteDAO implements ClienteRepository {
 
 	private Session session;
+	
+	public ClienteDAO() {} 
 
 	public ClienteDAO(Session s) {
 		this.session = s;

@@ -11,17 +11,21 @@ import com.felipe.repository.VerificacaoGravacaoRepository;
 import com.felipe.util.Repositorios;
 import jakarta.annotation.PostConstruct;
 import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
+
 
 @ViewScoped
 public class ConsultaTesteBean implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	private Repositorios rep = new Repositorios();
+	@Inject
+	private  DvrRepository dvrDao;
 
-	private transient VerificacaoGravacaoRepository testeDao = rep.getVerificacaoGravacao();
+	@Inject
+	private  VerificacaoGravacaoRepository testeDao;
 
-	private transient DvrRepository dvrDao = rep.getDvr();
 
 	private ArrayList<Dvr> listDvr = new ArrayList<Dvr>();
 

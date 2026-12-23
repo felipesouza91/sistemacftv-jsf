@@ -1,5 +1,6 @@
 package com.felipe.view.cadastros;
 
+import java.io.Serializable;
 import java.util.List;
 
 
@@ -14,21 +15,27 @@ import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.event.ValueChangeEvent;
 import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
 
-@jakarta.faces.view.ViewScoped
-public class CadastroDvrBean {
+@Named
+@ViewScoped
+public class CadastroDvrBean implements Serializable {
 
-	private Repositorios rep = new Repositorios();
+	private static final long serialVersionUID = 1L;
+
+
+	@Inject
+	private DvrRepository dvrDao;
+
 
 	private Cliente cliente;
 	private Dvr dvr = new Dvr();
 	private List<Dvr> listDvr;
 	private boolean editSerial = false;
-	private DvrRepository dvrDao;
 	private String opcao;
 
 	public void salvar() {
-		dvrDao = rep.getDvr();
 
 		dvr.setCliente(this.cliente);
 

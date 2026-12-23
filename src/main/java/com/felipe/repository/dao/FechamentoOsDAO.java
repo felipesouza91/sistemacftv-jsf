@@ -8,12 +8,17 @@ import com.felipe.model.FechamentoOs;
 import com.felipe.model.OrdemServico;
 import com.felipe.repository.FechamentoOsRepository;
 
+import jakarta.enterprise.context.ApplicationScoped;
+
 import org.hibernate.Session;
 import org.hibernate.criterion.Restrictions;
 
+@ApplicationScoped
 public class FechamentoOsDAO implements FechamentoOsRepository {
 
 	private Session session;
+	
+	public FechamentoOsDAO() {}
 
 	public FechamentoOsDAO(Session session) {
 		this.session = session;

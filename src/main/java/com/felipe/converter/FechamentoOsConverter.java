@@ -8,14 +8,18 @@ import com.felipe.util.Repositorios;
 import jakarta.faces.component.UIComponent;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.convert.Converter;
+import jakarta.inject.Inject;
 
 @jakarta.faces.convert.FacesConverter(forClass = FechamentoOs.class)
 public class FechamentoOsConverter implements Converter {
-	private Repositorios rep = new Repositorios();
+	
+	
+	@Inject
+	FechamentoOsRepository fechamentoDao;
 
 	@Override
 	public Object getAsObject(FacesContext context, UIComponent componet, String value) {
-		FechamentoOsRepository fechamentoDao = rep.getFechamentoOs();
+		
 		FechamentoOs retorno = null;
 		if (value != null && !value.equals("")) {
 			retorno = fechamentoDao.getPorCodigo(Integer.parseInt(value));

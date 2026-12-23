@@ -6,13 +6,19 @@ import com.felipe.model.Bairro;
 import com.felipe.model.Cidade;
 import com.felipe.repository.BairroRepository;
 
+import jakarta.enterprise.context.ApplicationScoped;
+
 import org.hibernate.Session;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 
+
+@ApplicationScoped
 public class BairroDAO implements BairroRepository {
 
 	Session session;
+	
+	public BairroDAO() {}
 
 	public BairroDAO(Session session) {
 		this.session = session;

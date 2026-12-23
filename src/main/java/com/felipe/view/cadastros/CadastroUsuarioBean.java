@@ -1,6 +1,8 @@
 package com.felipe.view.cadastros;
 
 
+import java.io.Serializable;
+
 import com.felipe.model.PrivilegioUsuario;
 import com.felipe.model.Usuario;
 import com.felipe.repository.UsuarioRepository;
@@ -8,12 +10,17 @@ import com.felipe.util.FacesUtil;
 import com.felipe.util.Repositorios;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
 
+@Named
 @ViewScoped
-public class CadastroUsuarioBean {
+public class CadastroUsuarioBean implements Serializable {
 
-	Repositorios rep = new Repositorios();
-	UsuarioRepository usuarioDao;
+	private static final long serialVersionUID = 1L;
+	
+	@Inject
+	private UsuarioRepository usuarioDao;
 	Usuario usuario = new Usuario();
 
 	public PrivilegioUsuario[] getPrivilegioUsuario() {
@@ -29,7 +36,6 @@ public class CadastroUsuarioBean {
 	}
 
 	public void salvar() {
-		usuarioDao = rep.getUsuario();
 
 		usuarioDao.salvar(this.usuario);
 

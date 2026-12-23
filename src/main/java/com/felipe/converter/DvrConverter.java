@@ -7,15 +7,18 @@ import jakarta.faces.component.UIComponent;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.convert.Converter;
 import jakarta.faces.convert.FacesConverter;
+import jakarta.inject.Inject;
 
 @FacesConverter(forClass = Dvr.class)
 public class DvrConverter implements Converter {
-	private Repositorios repositorio = new Repositorios();
+	
+	@Inject
+	DvrRepository dvrDao;
 
 	@Override
 	public Object getAsObject(FacesContext context, UIComponent componet, String value) {
 		Dvr retorno = null;
-		DvrRepository dvrDao = repositorio.getDvr();
+		
 		if (value != null && !value.equals("")) {
 			try {
 				retorno = dvrDao.getPorCodigo(Integer.parseInt(value));

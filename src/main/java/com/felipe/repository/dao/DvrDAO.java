@@ -8,12 +8,17 @@ import com.felipe.model.StatusPortas;
 import com.felipe.repository.DvrRepository;
 import com.felipe.repository.StatusPortaRepository;
 
+import jakarta.enterprise.context.ApplicationScoped;
+
 import org.hibernate.Session;
 import org.hibernate.criterion.Restrictions;
 
+@ApplicationScoped
 public class DvrDAO implements DvrRepository {
 
 	private Session session;
+	
+	public DvrDAO() {}
 
 	public DvrDAO(Session s) {
 		this.session = s;

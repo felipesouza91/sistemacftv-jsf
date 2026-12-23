@@ -3,15 +3,14 @@ package com.felipe.model;
 import java.io.Serializable;
 import java.util.Date;
 
-import javax.persistence.CascadeType;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.OneToOne;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
+
 
 import org.hibernate.annotations.Type;
 
@@ -26,17 +25,14 @@ public class FechamentoOs implements Serializable {
 	private String motivoFechamento;
 
 	@Column(nullable = false)
-	@Temporal(TemporalType.TIMESTAMP)
 	private Date dataFechamento;
 
 	@Column(nullable = false)
-	@Temporal(TemporalType.TIMESTAMP)
 	private Date dataVisita;
 
 	@Column(nullable = false)
 	private String tecnico;
 
-	@Type(type = "text")
 	private String observcaoServico;
 
 	@OneToOne(cascade = { CascadeType.PERSIST, CascadeType.MERGE })

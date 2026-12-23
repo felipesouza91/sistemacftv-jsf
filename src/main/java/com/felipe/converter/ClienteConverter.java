@@ -12,15 +12,17 @@ import jakarta.faces.context.FacesContext;
 import jakarta.faces.convert.Converter;
 import jakarta.faces.convert.ConverterException;
 import jakarta.faces.convert.FacesConverter;
+import jakarta.inject.Inject;
 
 @FacesConverter(forClass = Cliente.class)
 public class ClienteConverter implements Converter {
-	private Repositorios repositorios = new Repositorios();
+	
+	@Inject
+	ClienteRepository clienteDao;
 
 	@Override
 	public Object getAsObject(FacesContext context, UIComponent componet, String value) {
 		Cliente retorno = null;
-		ClienteRepository clienteDao = repositorios.getCliente();
 		if (value != null && !value.equals("")) {
 			retorno = clienteDao.getPorCodigo(Integer.parseInt(value));
 

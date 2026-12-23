@@ -23,51 +23,53 @@ import com.felipe.repository.dao.StatusPortaDAO;
 import com.felipe.repository.dao.UsuarioDAO;
 import com.felipe.repository.dao.VerificacaoGravacaoDAO;
 
+import jakarta.enterprise.context.ApplicationScoped;
+
 import org.hibernate.Session;
 
 public class Repositorios implements Serializable {
-
-	private Session getSession() {
-		return (Session) FacesUtil.getRequestAttribute("session");
-	}
-
-	public BairroRepository getBairro() {
-		return new BairroDAO(this.getSession());
-	}
-
-	public CidadeRepository getCidade() {
-		return new CidadeDAO(this.getSession());
-	}
-
-	public ClienteRepository getCliente() {
-		return new ClienteDAO(this.getSession());
-	}
-
-	public DvrRepository getDvr() {
-		return new DvrDAO(this.getSession());
-	}
-
-	public OrdemServicoRepository getOs() {
-		return new OrdemServicoDAO(this.getSession());
-	}
-
-	public UsuarioRepository getUsuario() {
-		return new UsuarioDAO(this.getSession());
-	}
-
-	public StatusPortaRepository getStatusPortas() {
-		return new StatusPortaDAO(this.getSession());
-	}
-
-	public MontivoOsRepository getMotivoOss() {
-		return new MotivoOsDAO(this.getSession());
-	}
-
-	public FechamentoOsRepository getFechamentoOs() {
-		return new FechamentoOsDAO(this.getSession());
-	}
-
-	public VerificacaoGravacaoRepository getVerificacaoGravacao() {
-		return new VerificacaoGravacaoDAO(this.getSession());
-	}
+//
+//	private Session getSession() {
+//		return (Session) FacesUtil.getRequestAttribute("session");
+//	}
+//
+//	public BairroRepository getBairro() {
+//		return new BairroDAO(this.getSession());
+//	}
+//
+//	public CidadeRepository getCidade() {
+//		return new CidadeDAO(this.getSession());
+//	}
+//
+//	public ClienteRepository getCliente() {
+//		return new ClienteDAO(this.getSession());
+//	}
+//
+//	public DvrRepository getDvr() {
+//		return new DvrDAO(this.getSession());
+//	}
+//
+//	public OrdemServicoRepository getOs() {
+//		return new OrdemServicoDAO(this.getSession());
+//	}
+//
+//	public UsuarioRepository getUsuario() {
+//		return new UsuarioDAO(this.getSession());
+//	}
+//
+//	public StatusPortaRepository getStatusPortas() {
+//		return new StatusPortaDAO(this.getSession());
+//	}
+//
+//	public MontivoOsRepository getMotivoOss() {
+//		return new MotivoOsDAO(this.getSession());
+//	}
+//
+//	public FechamentoOsRepository getFechamentoOs() {
+//		return new FechamentoOsDAO(this.getSession());
+//	}
+//
+//	public VerificacaoGravacaoRepository getVerificacaoGravacao() {
+//		return new VerificacaoGravacaoDAO(this.getSession());
+//	}
 }

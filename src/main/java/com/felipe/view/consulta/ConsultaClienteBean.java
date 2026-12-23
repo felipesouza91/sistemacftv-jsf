@@ -1,5 +1,6 @@
 package com.felipe.view.consulta;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,13 +12,18 @@ import com.felipe.util.Repositorios;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.event.ValueChangeEvent;
 import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
+
 
 @ViewScoped
-public class ConsultaClienteBean {
+public class ConsultaClienteBean  implements Serializable {
 
-	private Repositorios rep = new Repositorios();
-	private List<Cliente> listCliente = new ArrayList<Cliente>();
+	private static final long serialVersionUID = 1L;
+
+	@Inject
 	private ClienteRepository clienteDAO;
+	private List<Cliente> listCliente = new ArrayList<Cliente>();
 	private Integer tipoPesquisa;
 	private Cliente clienteExcluir = new Cliente();
 	private String descricaoPesquisa = null;
@@ -30,7 +36,6 @@ public class ConsultaClienteBean {
 	@SuppressWarnings("unchecked")
 	public void pesquisar() {
 		listCliente.clear();
-		clienteDAO = rep.getCliente();
 
 		listCliente = clienteDAO.getPorFiltro(tipoPesquisa, descricaoPesquisa);
 
@@ -41,7 +46,6 @@ public class ConsultaClienteBean {
 
 	public void excluir() {
 
-		clienteDAO = rep.getCliente();
 		try {
 			clienteDAO.excluir(clienteExcluir);
 			FacesUtil.addMensagem(FacesMessage.SEVERITY_INFO, "Cliente excluido com sucesso");

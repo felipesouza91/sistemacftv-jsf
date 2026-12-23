@@ -8,16 +8,17 @@ import jakarta.faces.component.UIComponent;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.convert.Converter;
 import jakarta.faces.convert.FacesConverter;
+import jakarta.inject.Inject;
 
 @FacesConverter(forClass = OrdemServico.class)
 public class OrdemServicoConverter implements Converter {
 
-	Repositorios repositorios = new Repositorios();
+	@Inject
+	OrdemServicoRepository osDao;
 
 	@Override
 	public Object getAsObject(FacesContext context, UIComponent componet, String value) {
 		OrdemServico retorno = null;
-		OrdemServicoRepository osDao = repositorios.getOs();
 		if (value != null) {
 			retorno = osDao.getPorCodigo(new Integer(value));
 		}

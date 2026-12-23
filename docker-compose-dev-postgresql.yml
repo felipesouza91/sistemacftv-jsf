@@ -1,0 +1,16 @@
+services:
+  database:
+    image: bitnami/postgresql:latest
+    environment:
+      - POSTGRES_USER=docker
+      - POSTGRES_PASSWORD=docker
+      - POSTGRES_DB=sistema_cftv
+    ports:
+      - 5432:5432
+    networks:
+      - database-network
+
+
+networks:
+  database-network:
+    driver: bridge

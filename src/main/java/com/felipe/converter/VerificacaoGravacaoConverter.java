@@ -9,17 +9,20 @@ import jakarta.faces.component.UIComponent;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.convert.Converter;
 import jakarta.faces.convert.FacesConverter;
+import jakarta.inject.Inject;
 
 @FacesConverter(forClass = VerificacaoGravacao.class)
 public class VerificacaoGravacaoConverter implements Converter {
 
-	private Repositorios rep = new Repositorios();
 
+	@Inject
+	VerificacaoGravacaoRepository gravacao;
+
+	
 	@Override
 	public Object getAsObject(FacesContext context, UIComponent componet, String value) {
 
 		VerificacaoGravacao retorno = null;
-		VerificacaoGravacaoRepository gravacao = rep.getVerificacaoGravacao();
 		if (value != null) {
 			retorno = gravacao.getPorCodigo(new Integer(value));
 		}

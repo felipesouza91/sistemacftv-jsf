@@ -4,18 +4,17 @@ import java.io.Serializable;
 import java.util.Collection;
 import java.util.Date;
 
-import javax.persistence.CascadeType;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.OneToMany;
-import javax.persistence.OneToOne;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
 
 import org.hibernate.annotations.Type;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 
 @Entity
 public class OrdemServico implements Serializable {
@@ -32,7 +31,6 @@ public class OrdemServico implements Serializable {
 	@JoinColumn(name = "motivoOs", referencedColumnName = "id", nullable = false)
 	private MotivoOs motivoOs;
 
-	@Type(type = "text")
 	@Column(nullable = false)
 	private String descricao;
 
@@ -53,7 +51,6 @@ public class OrdemServico implements Serializable {
 	private Collection<Contato> contatos;
 
 	@Column(nullable = false)
-	@Temporal(TemporalType.TIMESTAMP)
 	private Date dataAbertura;
 
 	@OneToOne(cascade = { CascadeType.PERSIST, CascadeType.MERGE })
