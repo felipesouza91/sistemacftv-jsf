@@ -14,6 +14,7 @@ import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 
+@Named
 @ViewScoped
 public class ConsultaUsuarioBean  implements Serializable {
 

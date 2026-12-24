@@ -9,59 +9,78 @@ import com.felipe.model.OrdemServico;
 import com.felipe.repository.FechamentoOsRepository;
 
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 
-import org.hibernate.Session;
-import org.hibernate.criterion.Restrictions;
 
 @ApplicationScoped
 public class FechamentoOsDAO implements FechamentoOsRepository {
 
-	private Session session;
-	
-	public FechamentoOsDAO() {}
 
-	public FechamentoOsDAO(Session session) {
-		this.session = session;
-	}
+	@Inject
+	private EntityManager entityManager;
 
 	@Override
 	public FechamentoOs getPorCodigo(Integer id) {
 
-		return (FechamentoOs) session.createCriteria(FechamentoOs.class).add(Restrictions.eq("id", id)).uniqueResult();
+		return entityManager.find(FechamentoOs.class, id);
 	}
 
-	@SuppressWarnings("unchecked")
 	@Override
 	public List<FechamentoOs> getTodos() {
+		CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+		CriteriaQuery<FechamentoOs> cq = cb.createQuery(FechamentoOs.class);
+		Root<FechamentoOs> root = cq.from(FechamentoOs.class);
 
-		return session.createCriteria(FechamentoOs.class).list();
+		cq.select(root);
+		List<FechamentoOs> results = entityManager.createQuery(cq).getResultList();
+		return results;
 	}
 
 	@Override
 	public void salvar(FechamentoOs fechamento) {
 
-		session.merge(fechamento);
+		entityManager.persist(fechamento);
 	}
 
 	@Override
 	public void excluir(FechamentoOs fechamento) {
 
-		session.delete(fechamento);
+		entityManager.remove(fechamento);
 	}
 
 	@Override
 	public FechamentoOs getPorOrdemDeServico(OrdemServico os) {
+		CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+		CriteriaQuery<FechamentoOs> cq = cb.createQuery(FechamentoOs.class);
+		Root<FechamentoOs> root = cq.from(FechamentoOs.class);
 
-		return (FechamentoOs) session.createCriteria(FechamentoOs.class).createAlias("OrdemServico", "os")
-				.add(Restrictions.eq("os.id", os.getId())).uniqueResult();
+		Predicate serviceIsEqServiceCode = cb.equal(root.get("os").get("id"), os.getId());
+
+		cq.select(root).where(serviceIsEqServiceCode);
+
+		FechamentoOs results = entityManager.createQuery(cq).getSingleResult();
+		return results;
+		
 	}
 
-	@SuppressWarnings("unchecked")
 	@Override
 	public Collection<FechamentoOs> getPorCliente(Cliente cliente) {
+		CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+		CriteriaQuery<FechamentoOs> cq = cb.createQuery(FechamentoOs.class);
+		Root<FechamentoOs> root = cq.from(FechamentoOs.class);
 
-		return session.createCriteria(FechamentoOs.class).createAlias("OrdemServico", "os")
-				.add(Restrictions.eq("os.cliente.id", cliente.getId())).list();
+		Predicate serviceIsEqServiceCode = cb.equal(root.get("os").get("cliente").get("id"), cliente.getId());
+
+		cq.select(root).where(serviceIsEqServiceCode);
+
+		List<FechamentoOs> results = entityManager.createQuery(cq).getResultList();
+		return results;
+		
 	}
 
 }

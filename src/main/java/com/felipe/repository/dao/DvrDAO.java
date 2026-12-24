@@ -9,56 +9,71 @@ import com.felipe.repository.DvrRepository;
 import com.felipe.repository.StatusPortaRepository;
 
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 
-import org.hibernate.Session;
-import org.hibernate.criterion.Restrictions;
 
 @ApplicationScoped
 public class DvrDAO implements DvrRepository {
 
-	private Session session;
+
+	@Inject
+	private EntityManager entityManager;
 	
-	public DvrDAO() {}
-
-	public DvrDAO(Session s) {
-		this.session = s;
-	}
-
+	@Inject
+	private StatusPortaRepository statusPortasDao;
+	
+	
 	@Override
 	public Dvr getPorCodigo(Integer id) {
 
-		return session.get(Dvr.class, id);
+		return entityManager.find(Dvr.class, id);
 	}
 
-	@SuppressWarnings("unchecked")
 	@Override
 	public List<Dvr> getTodos() {
+		CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+		CriteriaQuery<Dvr> cq = cb.createQuery(Dvr.class);
+		Root<Dvr> root = cq.from(Dvr.class);
 
-		return session.createCriteria(Dvr.class).list();
+		cq.select(root);
+		List<Dvr> results = entityManager.createQuery(cq).getResultList();
+		return results;
 	}
 
 	@Override
 	public void salvar(Dvr c) {
 
-		session.merge(c);
+		entityManager.persist(c);
 	}
 
 	@Override
 	public void excluir(Dvr c) {
-		session.remove(c);
+		entityManager.remove(c);
 	}
 
 	@Override
 	public List<Dvr> getTodosPorCliente(Cliente c) {
+		CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+		CriteriaQuery<Dvr> cq = cb.createQuery(Dvr.class);
+		Root<Dvr> root = cq.from(Dvr.class);
 
-		return session.createCriteria(Dvr.class).createAlias("cliente", "cl").add(Restrictions.eq("cl.id", c.getId()))
-				.list();
+		Predicate serviceIsEqServiceCode = cb.equal(root.get("cliente").get("id"), c.getId());
+
+		cq.select(root).where(serviceIsEqServiceCode);
+
+		List<Dvr> results = entityManager.createQuery(cq).getResultList();
+		return results;
+		
 	}
 
 	@Override
 	public List<Dvr> getTodosUltimaAtualizacao() {
 		List<Dvr> listDvr = this.getTodos();
-		StatusPortaRepository statusPortasDao = new StatusPortaDAO(this.session);
 		for (Dvr dvr : listDvr) {
 
 			StatusPortas status = statusPortasDao.getUltimoStatus(dvr);
@@ -69,15 +84,21 @@ public class DvrDAO implements DvrRepository {
 			}
 
 		}
-
 		return listDvr;
 	}
 
-	@SuppressWarnings("unchecked")
 	@Override
 	public List<Dvr> getporSerial(String serial) {
+		CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+		CriteriaQuery<Dvr> cq = cb.createQuery(Dvr.class);
+		Root<Dvr> root = cq.from(Dvr.class);
 
-		return session.createCriteria(Dvr.class).add(Restrictions.like("numeroSerie", serial)).list();
+		Predicate serviceIsEqServiceCode = cb.equal(root.get("numeroSerie"), serial);
+
+		cq.select(root).where(serviceIsEqServiceCode);
+
+		List<Dvr> results = entityManager.createQuery(cq).getResultList();
+		return results;
 	}
 
 }

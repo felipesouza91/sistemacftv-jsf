@@ -1,49 +1,54 @@
 package com.felipe.repository.dao;
 
 import java.util.List;
-import org.hibernate.Session;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
+
 import com.felipe.model.MotivoOs;
 import com.felipe.repository.MontivoOsRepository;
 
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Root;
 
 @ApplicationScoped
 public class MotivoOsDAO implements MontivoOsRepository {
 
-	private Session session;
-	
-	public MotivoOsDAO() { }
 
-	public MotivoOsDAO(Session session) {
-		this.session = session;
-	}
+	@Inject
+	private EntityManager entityManager;
 
 	@Override
 	public MotivoOs getPorCodigo(Integer id) {
 
-		return (MotivoOs) session.createCriteria(MotivoOs.class).add(Restrictions.eq("id", id))
-				.uniqueResult();
+		return entityManager.find(MotivoOs.class, id);
 	}
 
-	@SuppressWarnings("unchecked")
 	@Override
 	public List<MotivoOs> getTodos() {
+		CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+		CriteriaQuery<MotivoOs> cq = cb.createQuery(MotivoOs.class);
+		Root<MotivoOs> root = cq.from(MotivoOs.class);
 
-		return session.createCriteria(MotivoOs.class).addOrder(Order.asc("descricao")).list();
+
+		cq.select(root);
+
+		List<MotivoOs> results = entityManager.createQuery(cq).getResultList();
+		return results;
 	}
 
 	@Override
 	public void salvar(MotivoOs c) {
-
-		session.merge(c);
+		System.out.print("Criando");
+		System.out.print(c.getDescricao());
+		entityManager.merge(c);
 	}
 
 	@Override
 	public void excluir(MotivoOs c) {
 		MotivoOs motivoos = getPorCodigo(c.getId());
-		session.delete(motivoos);
+		entityManager.remove(motivoos);
 	}
 
 }

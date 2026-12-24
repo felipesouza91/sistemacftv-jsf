@@ -1,92 +1,115 @@
 package com.felipe.repository.dao;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.felipe.model.Cliente;
 import com.felipe.repository.ClienteRepository;
 
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 
-import org.hibernate.Session;
-import org.hibernate.criterion.MatchMode;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
+
 
 @ApplicationScoped
 public class ClienteDAO implements ClienteRepository {
 
-	private Session session;
-	
-	public ClienteDAO() {} 
+	@Inject
+	private EntityManager entityManager;	
 
-	public ClienteDAO(Session s) {
-		this.session = s;
-	}
 
 	@Override
 	public Cliente getPorCodigo(Integer id) {
 
-		return (Cliente) session.createCriteria(Cliente.class).add(Restrictions.eq("id", id)).uniqueResult();
+		return entityManager.find(Cliente.class, id);
 	}
 
 	@Override
 	public List<Cliente> getPorCodigoService(Integer codigoService) {
-		return session.createCriteria(Cliente.class).add(Restrictions.eq("codigoService", codigoService)).list();
+		CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+		CriteriaQuery<Cliente> cq = cb.createQuery(Cliente.class);
+		Root<Cliente> root = cq.from(Cliente.class);
+
+		Predicate serviceIsEqServiceCode = cb.equal(root.get("codigoService"), codigoService);
+
+		cq.select(root).where(serviceIsEqServiceCode);
+
+		List<Cliente> results = entityManager.createQuery(cq).getResultList();
+		return results;
 	}
 
 	@Override
 	public List<Cliente> getTodos() {
+		CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+		CriteriaQuery<Cliente> cq = cb.createQuery(Cliente.class);
+		Root<Cliente> root = cq.from(Cliente.class);
 
-		return session.createCriteria(Cliente.class).addOrder(Order.asc("id")).list();
+
+		cq.select(root);
+
+		List<Cliente> results = entityManager.createQuery(cq).getResultList();
+		return results;
 
 	}
 
 	@Override
 	public void salvar(Cliente c) {
-		session.merge(c);
+		entityManager.persist(c);
 	}
 
 	@Override
 	public void excluir(Cliente c) {
-		session.delete(c);
+		entityManager.remove(c);
 
 	}
 
-	@SuppressWarnings("unchecked")
 	@Override
 	public List<Cliente> getPorFiltro(int codigoFiltro, String descricao) {
-
+		CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+		CriteriaQuery<Cliente> cq = cb.createQuery(Cliente.class);
+		Root<Cliente> root = cq.from(Cliente.class);
+		List<Predicate> predicates = new ArrayList<Predicate>();
+		
 		switch (codigoFiltro) {
 
 			case 1: {
-				return session.createCriteria(Cliente.class).add(Restrictions.ilike("dominio", descricao, MatchMode.ANYWHERE))
-						.list();
+				predicates.add(cb.like(root.get("dominio"), "%"+descricao+ "%"));
+				break;
 
 			}
 			case 2: {
-				return session.createCriteria(Cliente.class)
-						.add(Restrictions.ilike("razaoSocial", descricao, MatchMode.ANYWHERE)).list();
+				predicates.add(cb.like(root.get("razaoSocial"), "%"+descricao+ "%"));
+				break;
+				
 			}
 			case 3: {
-				return session.createCriteria(Cliente.class).add(Restrictions.ilike("fantazia", descricao, MatchMode.ANYWHERE))
-						.list();
+				predicates.add(cb.like(root.get("fantazia"), "%"+descricao+ "%"));
+				break;
+
 			}
 			case 4: {
-				return session.createCriteria(Cliente.class).createAlias("bairro", "b")
-						.add(Restrictions.like("b.nome", descricao, MatchMode.ANYWHERE)).list();
+				predicates.add(cb.like(root.get("bairro").get("nome"), "%"+descricao+ "%"));
+				break;
+			
 			}
 			case 5: {
-				return session.createCriteria(Cliente.class).add(Restrictions.ilike("rua", descricao, MatchMode.ANYWHERE))
-						.list();
+				predicates.add(cb.like(root.get("rua"), "%"+descricao+ "%"));
+			
 			}
 			case 6: {
-				return this.getPorCodigoService(Integer.parseInt(descricao));
+				predicates.add(cb.equal(root.get("codigoService"),descricao));
+				break;
 			}
 
-			default:
-				return this.getTodos();
 		}
-
+		cq.select(root).where(predicates);
+		List<Cliente> results = entityManager.createQuery(cq).getResultList();
+		return results;
 	}
 
 }

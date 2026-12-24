@@ -28,8 +28,8 @@
 					<div class="col-12 col-md-2">
 						<label for="tipoPesquisa" class="form-label">Pesquisar por:</label>
 						<h:selectOneMenu id="tipoPesquisa" value="#{consultaUsuarioBean.tipoPequisa}" class="form-select"
-							valueChangeListener="#{consultaUsuarioBean.modificaPesquisaDescricao}" immediate="true"
-							onchange="jsf.ajax.request(this, event, {execute: '@form', render:'consultaUsuario'} )">
+							valueChangeListener="#{consultaUsuarioBean.modificaPesquisaDescricao}" immediate="true">
+							<f:ajax event="change" execute="@form" render="consultaUsuario"/>
 							<f:selectItem itemLabel="Todos" itemValue="0"></f:selectItem>
 							<f:selectItem itemLabel="Nome Usuario" itemValue="1"></f:selectItem>
 							<f:selectItem itemLabel="Nome Funcionario" itemValue="2"></f:selectItem>

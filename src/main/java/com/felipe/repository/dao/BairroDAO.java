@@ -7,40 +7,44 @@ import com.felipe.model.Cidade;
 import com.felipe.repository.BairroRepository;
 
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 
-import org.hibernate.Session;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
 
 
 @ApplicationScoped
 public class BairroDAO implements BairroRepository {
 
-	Session session;
+	@Inject
+	private EntityManager entityManager;
 	
 	public BairroDAO() {}
 
-	public BairroDAO(Session session) {
-		this.session = session;
-	}
 
 	@Override
 	public void salvar(Bairro bairro) {
-
-		this.session.merge(bairro);
+		entityManager.persist(bairro);
 
 	}
 
 	@Override
 	public List<Bairro> getTodos() {
+		CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+		CriteriaQuery<Bairro> cq = cb.createQuery(Bairro.class);
+		Root<Bairro> root = cq.from(Bairro.class);
 
-		return session.createCriteria(Bairro.class).list();
+		cq.select(root);
+		List<Bairro> results = entityManager.createQuery(cq).getResultList();
+		return results;
 	}
 
 	@Override
 	public Bairro getPorCodigo(Integer id) {
-
-		return session.get(Bairro.class, id);
+		return entityManager.find(Bairro.class, id);
 	}
 
 	@Override
@@ -48,12 +52,19 @@ public class BairroDAO implements BairroRepository {
 		return null;
 	}
 
-	@SuppressWarnings("unchecked")
 	@Override
 	public List<Bairro> getPorCidade(Cidade cidade) {
+		CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+		CriteriaQuery<Bairro> cq = cb.createQuery(Bairro.class);
+		Root<Bairro> root = cq.from(Bairro.class);
 
-		return session.createCriteria(Bairro.class).createAlias("cidade", "c").add(Restrictions.eq("c.id", cidade.getId()))
-				.addOrder(Order.asc("nome")).list();
+		Predicate serviceIsEqServiceCode = cb.equal(root.get("cidade").get("id"), cidade.getId());
+
+		cq.select(root).where(serviceIsEqServiceCode);
+
+		List<Bairro> results = entityManager.createQuery(cq).getResultList();
+		return results;
+	
 	}
 
 }

@@ -9,86 +9,98 @@ import com.felipe.model.VerificacaoGravacao;
 import com.felipe.repository.VerificacaoGravacaoRepository;
 
 import jakarta.enterprise.context.ApplicationScoped;
-
-import org.hibernate.Session;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
+import jakarta.inject.Inject;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 
 @ApplicationScoped
 public class VerificacaoGravacaoDAO implements VerificacaoGravacaoRepository {
 
-	private Session session;
+	@Inject
+	private EntityManager entityManager;	
 	
-	public VerificacaoGravacaoDAO() {}
-
-	public VerificacaoGravacaoDAO(Session session) {
-		this.session = session;
-	}
-
 	@Override
 	public VerificacaoGravacao getPorCodigo(Integer id) {
 
-		return (VerificacaoGravacao) session.createCriteria(VerificacaoGravacao.class).add(Restrictions.eq("id", id))
-				.uniqueResult();
+		return entityManager.find(VerificacaoGravacao.class, id);
 	}
 
-	@SuppressWarnings("unchecked")
 	@Override
 	public List<VerificacaoGravacao> getPorDvr(Dvr dvr) {
+		CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+		CriteriaQuery<VerificacaoGravacao> cq = cb.createQuery(VerificacaoGravacao.class);
+		Root<VerificacaoGravacao> root = cq.from(VerificacaoGravacao.class);
+		
+		cq.select(root).where(cb.equal(root.get("dvr").get("id"), dvr.getId()));
 
-		return session.createCriteria(VerificacaoGravacao.class).createAlias("dvr", "d")
-				.add(Restrictions.eq("d.id", dvr.getId())).list();
+		List<VerificacaoGravacao> results = entityManager.createQuery(cq).getResultList();
+		return results;
+		
 	}
 
-	@SuppressWarnings("unchecked")
 	@Override
 	public List<VerificacaoGravacao> getPorCliente(Cliente cliente) {
+		CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+		CriteriaQuery<VerificacaoGravacao> cq = cb.createQuery(VerificacaoGravacao.class);
+		Root<VerificacaoGravacao> root = cq.from(VerificacaoGravacao.class);
+		
+		cq.select(root).where(cb.equal(root.get("dvr").get("client").get("id"), cliente.getId()));
 
-		return session.createCriteria(VerificacaoGravacao.class).createAlias("dvr", "d")
-				.add(Restrictions.eq("d.cliente.id", cliente.getId())).list();
+		List<VerificacaoGravacao> results = entityManager.createQuery(cq).getResultList();
+		return results;
+
 	}
 
 	@Override
 	public List<VerificacaoGravacao> getTodos() {
+		CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+		CriteriaQuery<VerificacaoGravacao> cq = cb.createQuery(VerificacaoGravacao.class);
+		Root<VerificacaoGravacao> root = cq.from(VerificacaoGravacao.class);
+		
+		cq.select(root);
 
-		return session.createCriteria(VerificacaoGravacao.class).list();
+		List<VerificacaoGravacao> results = entityManager.createQuery(cq).getResultList();
+		return results;
 	}
 
 	@Override
 	public void salvar(VerificacaoGravacao obj) {
-		this.session.merge(obj);
+		entityManager.merge(obj);
 	}
 
 	@Override
 	public VerificacaoGravacao getUltimoTeste(Dvr obj) {
-		return (VerificacaoGravacao) session.createCriteria(VerificacaoGravacao.class).createAlias("dvr", "d")
-				.add(Restrictions.eq("d.id", obj.getId())).addOrder(Order.desc("dataTeste")).setMaxResults(1).uniqueResult();
+		CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+		CriteriaQuery<VerificacaoGravacao> cq = cb.createQuery(VerificacaoGravacao.class);
+		Root<VerificacaoGravacao> root = cq.from(VerificacaoGravacao.class);
+		
+		cq.select(root).where(cb.equal(root.get("dvr").get("id"), obj.getId())).orderBy(cb.desc(root.get("dataTeste")));
+
+		VerificacaoGravacao results = entityManager.createQuery(cq).getSingleResult();
+		return results;
+
 
 	}
 
 	@Override
 	public List<VerificacaoGravacao> getPorFiltro(int codigoFiltro, String filtro) {
-		List<VerificacaoGravacao> listResultado = new ArrayList<>();
-
+		CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+		CriteriaQuery<VerificacaoGravacao> cq = cb.createQuery(VerificacaoGravacao.class);
+		Root<VerificacaoGravacao> root = cq.from(VerificacaoGravacao.class);
+		List<Predicate> predicates = new ArrayList<Predicate>();
 		switch (codigoFiltro) {
 			// Retorna filtro equipamento
 			case 1: {
-				return session.createCriteria(VerificacaoGravacao.class).createAlias("dvr", "d")
-						.add(Restrictions.eq("d.modeloFabricante", filtro.toUpperCase())).addOrder(Order.desc("dataTeste")).list();
-
-			}
-			case 2: {
+				predicates.add(cb.like(root.get("dvr").get("modeloFabricante"), "%"+filtro+ "%"));
 				break;
 			}
-			case 3: {
-				break;
-			}
-
-			default:
-				break;
 		}
-
-		return listResultado;
+		cq.select(root).where(predicates);
+		List<VerificacaoGravacao> results = entityManager.createQuery(cq).getResultList();
+		return results;
 	}
 
 }

@@ -40,7 +40,7 @@ public class HibernateUtil {
 	}
 
 	@Produces
-	private static EntityManager createEntityManager() {
+	public static EntityManager createEntityManager() {
 		if (entityManager == null) {
 			PersistenceConfiguration cfg = new HibernatePersistenceConfiguration("CFTV-PU")
 					.jdbcUrl("jdbc:postgresql://localhost:5432/sistema_cftv")
@@ -60,6 +60,7 @@ public class HibernateUtil {
 					.managedClass(StatusPortas.class)
 					.managedClass(Usuario.class)
 					.managedClass(VerificacaoGravacao.class)
+					.showSql(true, true, false)
 					.property("jakarta.persistence.schema-generation.database.action", "UPDATE")
 					.property("hibernate.hbm2ddl.auto", "create");
 

@@ -1,89 +1,97 @@
 package com.felipe.repository.dao;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
-import org.hibernate.Session;
-import org.hibernate.criterion.MatchMode;
-import org.hibernate.criterion.Restrictions;
+
 import com.felipe.model.Usuario;
 import com.felipe.repository.UsuarioRepository;
 
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 
 @ApplicationScoped
 public class UsuarioDAO implements UsuarioRepository, Serializable {
 
 	private static final long serialVersionUID = 1L;
 	
-	private Session session;
-	
-	public UsuarioDAO() {}
+	@Inject
+	private EntityManager entityManager;	
 
-	public UsuarioDAO(Session session) {
-		this.session = session;
-	}
 
 	@Override
 	public Usuario getPorCodigo(Integer id) {
 
-		return (Usuario) session.createCriteria(Usuario.class).add(Restrictions.eq("id", id))
-				.uniqueResult();
+		return entityManager.find(Usuario.class, id);
 	}
 
-	@SuppressWarnings("unchecked")
 	@Override
 	public List<Usuario> getTodos() {
+		CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+		CriteriaQuery<Usuario> cq = cb.createQuery(Usuario.class);
+		Root<Usuario> root = cq.from(Usuario.class);
 
-		return session.createCriteria(Usuario.class).list();
+		cq.select(root);
+
+		List<Usuario> results = entityManager.createQuery(cq).getResultList();
+		return results;
 	}
 
 	@Override
 	public void salvar(Usuario c) {
-		session.merge(c);
+		entityManager.persist(c);
 
 	}
 
 	@Override
 	public void excluir(Usuario c) {
 
-		session.delete(c);
+		entityManager.remove(c);
 	}
 
 	@Override
 	public List<Usuario> getPorFiltro(Integer tipoPesquisa, String descricaoFiltro) {
-
+		CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+		CriteriaQuery<Usuario> cq = cb.createQuery(Usuario.class);
+		Root<Usuario> root = cq.from(Usuario.class);
+		List<Predicate> predicates = new ArrayList<Predicate>();
 		switch (tipoPesquisa) {
 
-			case 0: {
-				return session.createCriteria(Usuario.class).list();
-
-			}
 			case 1: {
-				return session.createCriteria(Usuario.class)
-						.add(Restrictions.ilike("nomeUsuario", descricaoFiltro, MatchMode.ANYWHERE)).list();
-
+				predicates.add(cb.like(root.get("nomeUsuario"), "%"+descricaoFiltro+ "%"));
+				break;
 			}
 			case 2: {
-				return session.createCriteria(Usuario.class)
-						.add(Restrictions.ilike("nome", descricaoFiltro, MatchMode.ANYWHERE)).list();
+				predicates.add(cb.like(root.get("nome"), "%"+descricaoFiltro+ "%"));
+				break;
+			
 			}
 			case 3: {
-				return session.createCriteria(Usuario.class)
-						.add(Restrictions.ilike("privilegio", descricaoFiltro, MatchMode.ANYWHERE)).list();
-			}
-
-			default: {
-				return null;
+				predicates.add(cb.like(root.get("privilegio"), "%"+descricaoFiltro+ "%"));
+				break;
 			}
 
 		}
+		cq.select(root).where(predicates);
+		List<Usuario> results = entityManager.createQuery(cq).getResultList();
+		return results;
 	}
 
 	@Override
 	public Usuario buscaLogin(String nome, String senha) {
-
-		return (Usuario) session.createCriteria(Usuario.class).add(Restrictions.eq("nomeUsuario", nome))
-				.add(Restrictions.eq("senha", senha)).uniqueResult();
+		CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+		CriteriaQuery<Usuario> cq = cb.createQuery(Usuario.class);
+		Root<Usuario> root = cq.from(Usuario.class);
+		
+		cq.select(root).where(cb.and(cb.equal(root.get("nomeUsuario"), nome), cb.equal(root.get("senha"), nome)));
+		Usuario results = entityManager.createQuery(cq).getSingleResult();
+		return results;
+		
 	}
 
 }

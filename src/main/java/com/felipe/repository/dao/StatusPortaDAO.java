@@ -9,54 +9,68 @@ import com.felipe.model.StatusPortas;
 import com.felipe.repository.StatusPortaRepository;
 
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 
-import org.hibernate.Session;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Restrictions;
+
 
 @ApplicationScoped
 public class StatusPortaDAO implements StatusPortaRepository {
 
-	private Session session;
-	
-	public StatusPortaDAO() {}
-
-	public StatusPortaDAO(Session session) {
-		this.session = session;
-	}
+	@Inject
+	private EntityManager entityManager;	
 
 	@Override
 	public StatusPortas getPorCodigo(Integer id) {
 
-		return (StatusPortas) session.createCriteria(StatusPortas.class).add(Restrictions.eq("id", id)).uniqueResult();
+		return entityManager.find(StatusPortas.class, id);
 	}
 
 	@Override
 	public List<StatusPortas> getTodos() {
+		CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+		CriteriaQuery<StatusPortas> cq = cb.createQuery(StatusPortas.class);
+		Root<StatusPortas> root = cq.from(StatusPortas.class);
 
-		return session.createCriteria(StatusPortas.class).list();
+
+
+		cq.select(root);
+
+		List<StatusPortas> results = entityManager.createQuery(cq).getResultList();
+		return results;
 	}
 
 	@Override
 	public void salvar(StatusPortas c) {
 
-		session.merge(c);
+		entityManager.merge(c);
 
 	}
 
 	@Override
 	public void excluir(StatusPortas c) {
 
-		session.delete(c);
+		entityManager.remove(c);
 
 	}
 
-	@SuppressWarnings("unchecked")
 	@Override
 	public List<StatusPortas> getTodosPorCliente(Cliente c) {
+		CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+		CriteriaQuery<StatusPortas> cq = cb.createQuery(StatusPortas.class);
+		Root<StatusPortas> root = cq.from(StatusPortas.class);
 
-		return session.createCriteria(StatusPortas.class).createAlias("dvr", "d")
-				.add(Restrictions.eq("d.cliente.id", c.getId())).addOrder(Order.asc("dataTeste")).list();
+		Predicate serviceIsEqServiceCode = cb.equal(root.get("dvr").get("cliente").get("id"), c.getId());
+
+		cq.select(root).where(serviceIsEqServiceCode);
+
+		List<StatusPortas> results = entityManager.createQuery(cq).getResultList();
+		return results;
+
 	}
 
 	@Override
@@ -67,17 +81,30 @@ public class StatusPortaDAO implements StatusPortaRepository {
 
 	@Override
 	public StatusPortas getUltimoStatus(Dvr c) {
+		CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+		CriteriaQuery<StatusPortas> cq = cb.createQuery(StatusPortas.class);
+		Root<StatusPortas> root = cq.from(StatusPortas.class);
 
-		return (StatusPortas) session.createCriteria(StatusPortas.class).createAlias("dvr", "d")
-				.add(Restrictions.eq("d.id", c.getId())).addOrder(Order.asc("dataTeste")).setMaxResults(1).uniqueResult();
+		Predicate serviceIsEqServiceCode = cb.equal(root.get("dvr").get("id"), c.getId());
+		cq.select(root).where(serviceIsEqServiceCode).orderBy(cb.asc(root.get("dataTest")));
+
+		StatusPortas results = entityManager.createQuery(cq).getSingleResult();
+		return results;
+		
 	}
 
-	@SuppressWarnings("unchecked")
 	@Override
 	public List<StatusPortas> getTodosDvr(Dvr dvr) {
+		CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+		CriteriaQuery<StatusPortas> cq = cb.createQuery(StatusPortas.class);
+		Root<StatusPortas> root = cq.from(StatusPortas.class);
 
-		return session.createCriteria(StatusPortas.class).createAlias("dvr", "d").add(Restrictions.eq("d.id", dvr.getId()))
-				.list();
+		Predicate serviceIsEqServiceCode = cb.equal(root.get("dvr").get("id"), dvr.getId());
+		cq.select(root).where(serviceIsEqServiceCode);
+
+		List<StatusPortas> results = entityManager.createQuery(cq).getResultList();
+		return results;
+		
 
 	}
 

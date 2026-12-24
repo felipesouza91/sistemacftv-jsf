@@ -22,8 +22,11 @@ import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 
+@Named
 @ViewScoped
 public class CadastroClienteBean implements Serializable {
+
+	private static final long serialVersionUID = 1L;
 
 	@Inject
 	private ClienteRepository clienteDao;
@@ -45,9 +48,9 @@ public class CadastroClienteBean implements Serializable {
 	private List<OrdemServico> listOrdens = new ArrayList<OrdemServico>();
 
 
-	@SuppressWarnings("unchecked")
 	@PostConstruct
 	public void init() {
+		System.out.print("Aqui");
 		listCidade.addAll(cidadeRepository.getTodos());
 		preencheBairro();
 	}
@@ -119,8 +122,6 @@ public class CadastroClienteBean implements Serializable {
 	public void novoCliente() {
 		this.cliente = new Cliente();
 	}
-
-
 
 	public void listarOrdens() {
 		if (cliente != null) {
