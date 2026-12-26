@@ -42,10 +42,13 @@ public class HibernateUtil {
 	@Produces
 	public static EntityManager createEntityManager() {
 		if (entityManager == null) {
+			String dataBaseUser = System.getenv("DATABASE_USER") != null ? System.getenv("DATABASE_USER") : "root";
+			String dataBasePassword = System.getenv("DATABASE_PASSWORD") != null ? System.getenv("DATABASE_PASSWORD") : "1234";
+			String databaseUrl = System.getenv("DATABASE_URL") != null ? System.getenv("DATABASE_URL") : "jdbc:postgresql://localhost:5432/sistema_cftv";
 			PersistenceConfiguration cfg = new HibernatePersistenceConfiguration("CFTV-PU")
-					.jdbcUrl("jdbc:postgresql://localhost:5432/sistema_cftv")
-					.jdbcUsername("docker")
-					.jdbcPassword("docker")
+					.jdbcUrl(databaseUrl)
+					.jdbcUsername(dataBaseUser)
+					.jdbcPassword(dataBasePassword)
 					.managedClass(Atendimento.class)
 					.managedClass(Bairro.class)
 					.managedClass(Cidade.class)
@@ -62,9 +65,6 @@ public class HibernateUtil {
 					.managedClass(VerificacaoGravacao.class)
 					.showSql(true, true, false)
 					.schemaToolingAction(Action.NONE);
-//					.property("jakarta.persistence.schema-generation.database.action", "UPDATE")
-//					.property("hibernate.hbm2ddl.auto", "create")
-//					.property("hibernate.hbm2ddl.import_files", "resources/import.sql");
 
 			EntityManagerFactory entityManagerFactory = Persistence.createEntityManagerFactory(cfg);
 			entityManager = entityManagerFactory.createEntityManager();
