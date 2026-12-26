@@ -36,7 +36,9 @@ public class SegurancaBean implements Serializable {
 			MessageDigest md = MessageDigest.getInstance("SHA-512");
 	        byte[] hash = md.digest(senha.getBytes(StandardCharsets.UTF_8));
 	        String encodePassword=  HexFormat.of().formatHex(hash);
+	        System.out.println(encodePassword);
 			this.getRequest().login(nomeUsuario, encodePassword);
+			
 			return "Home?Faces-redirect=true";
 		} catch (ServletException | NoSuchAlgorithmException e) {
 			FacesUtil.addMensagem("loginError", FacesMessage.SEVERITY_ERROR, "Usuário ou senha invalido! Tenten novamente");

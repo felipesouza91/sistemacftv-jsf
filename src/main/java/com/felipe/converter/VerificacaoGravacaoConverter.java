@@ -11,7 +11,7 @@ import jakarta.faces.convert.Converter;
 import jakarta.faces.convert.FacesConverter;
 import jakarta.inject.Inject;
 
-@FacesConverter(forClass = VerificacaoGravacao.class)
+@FacesConverter(forClass = VerificacaoGravacao.class, managed = true)
 public class VerificacaoGravacaoConverter implements Converter {
 
 

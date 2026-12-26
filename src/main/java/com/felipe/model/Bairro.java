@@ -5,9 +5,12 @@ import java.io.Serializable;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
+import jakarta.persistence.SequenceGenerator;
 
 
 
@@ -15,15 +18,15 @@ import jakarta.persistence.OneToOne;
 public class Bairro implements Serializable {
 
 	@Id
-	@GeneratedValue
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@SequenceGenerator(allocationSize = 1)
 	private Integer id;
 
 	@Column(nullable = false, unique = true)
 	private String nome;
 
-	@OneToOne
-	
-	@JoinColumn(name = "cidade", referencedColumnName = "id", nullable = false)
+	@ManyToOne
+	@JoinColumn(name = "cidade", referencedColumnName = "id", nullable = false, unique = false)
 	private Cidade cidade;
 
 	public Bairro() {

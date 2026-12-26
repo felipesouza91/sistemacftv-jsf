@@ -4,13 +4,13 @@ package com.felipe.converter;
 
 import com.felipe.model.FechamentoOs;
 import com.felipe.repository.FechamentoOsRepository;
-import com.felipe.util.Repositorios;
 import jakarta.faces.component.UIComponent;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.convert.Converter;
+import jakarta.faces.convert.FacesConverter;
 import jakarta.inject.Inject;
 
-@jakarta.faces.convert.FacesConverter(forClass = FechamentoOs.class)
+@FacesConverter(forClass = FechamentoOs.class, managed = true)
 public class FechamentoOsConverter implements Converter {
 	
 	

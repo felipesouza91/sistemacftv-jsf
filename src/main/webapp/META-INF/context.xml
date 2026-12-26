@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Context>
-  <Resource name="jdbc/sistema" type="javax.sql.DataSource"
+  <Resource name="sistema" type="javax.sql.DataSource"
      maxActive="100" maxIdle="30" maxWait="3200"
      url="jdbc:postgresql://localhost:5432/sistema_cftv"
      driverClassName="org.postgresql.Driver"
@@ -12,7 +12,6 @@
 		userRoleTable="Usuario"
 		roleNameCol="privilegio"
 		localDataSource="true"
-		dataSourceName="jdbc/sistema" />
-		
+		dataSourceName="sistema" />
 </Context>
 

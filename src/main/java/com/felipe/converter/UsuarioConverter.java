@@ -10,7 +10,7 @@ import jakarta.faces.convert.Converter;
 import jakarta.faces.convert.FacesConverter;
 import jakarta.inject.Inject;
 
-@FacesConverter(forClass = Usuario.class)
+@FacesConverter(forClass = Usuario.class, managed = true)
 public class UsuarioConverter implements Converter {
 
 	@Inject

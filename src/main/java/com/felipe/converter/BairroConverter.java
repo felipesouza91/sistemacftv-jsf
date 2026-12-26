@@ -12,7 +12,7 @@ import jakarta.faces.convert.Converter;
 import jakarta.faces.convert.FacesConverter;
 import jakarta.inject.Inject;
 
-@FacesConverter(forClass = Bairro.class)
+@FacesConverter(forClass = Bairro.class, managed = true)
 public class BairroConverter implements Converter {
 
 	@Inject

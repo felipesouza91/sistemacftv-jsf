@@ -14,7 +14,7 @@ import jakarta.faces.convert.ConverterException;
 import jakarta.faces.convert.FacesConverter;
 import jakarta.inject.Inject;
 
-@FacesConverter(forClass = Cliente.class)
+@FacesConverter(forClass = Cliente.class, managed = true)
 public class ClienteConverter implements Converter {
 	
 	@Inject

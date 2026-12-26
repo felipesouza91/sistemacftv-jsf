@@ -18,9 +18,7 @@ import org.hibernate.Transaction;
 public class HibernateSessionFilter implements Filter {
 	
 	@Inject
-	private  EntityManager entityManager;
-
-	
+	private EntityManager entityManager;
 
 	private static final Logger logger = Logger.getLogger(HibernateSessionFilter.class.getName());
 

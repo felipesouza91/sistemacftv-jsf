@@ -9,7 +9,7 @@ import jakarta.faces.convert.Converter;
 import jakarta.faces.convert.FacesConverter;
 import jakarta.inject.Inject;
 
-@FacesConverter(forClass = Dvr.class)
+@FacesConverter(forClass = Dvr.class, managed = true)
 public class DvrConverter implements Converter {
 	
 	@Inject

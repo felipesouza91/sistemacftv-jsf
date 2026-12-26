@@ -14,7 +14,7 @@ import jakarta.faces.validator.ValidatorException;
 import jakarta.inject.Inject;
 
 
-@FacesValidator("com.felipe.validadores.serialValidador")
+@FacesValidator(value = "com.felipe.validadores.serialValidador", managed = true)
 public class SerialValidador implements Validator {
 
 	@Inject

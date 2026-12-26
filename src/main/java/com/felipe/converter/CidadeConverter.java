@@ -11,7 +11,8 @@ import jakarta.faces.convert.Converter;
 import jakarta.faces.convert.FacesConverter;
 import jakarta.inject.Inject;
 
-@FacesConverter(forClass = Cidade.class)
+
+@FacesConverter(forClass = Cidade.class, managed = true)
 public class CidadeConverter implements Converter {
 	
 	@Inject

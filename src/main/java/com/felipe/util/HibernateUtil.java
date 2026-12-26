@@ -61,8 +61,10 @@ public class HibernateUtil {
 					.managedClass(Usuario.class)
 					.managedClass(VerificacaoGravacao.class)
 					.showSql(true, true, false)
-					.property("jakarta.persistence.schema-generation.database.action", "UPDATE")
-					.property("hibernate.hbm2ddl.auto", "create");
+					.schemaToolingAction(Action.NONE);
+//					.property("jakarta.persistence.schema-generation.database.action", "UPDATE")
+//					.property("hibernate.hbm2ddl.auto", "create")
+//					.property("hibernate.hbm2ddl.import_files", "resources/import.sql");
 
 			EntityManagerFactory entityManagerFactory = Persistence.createEntityManagerFactory(cfg);
 			entityManager = entityManagerFactory.createEntityManager();

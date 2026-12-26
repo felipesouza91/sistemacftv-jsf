@@ -11,7 +11,7 @@ import jakarta.faces.convert.Converter;
 import jakarta.faces.convert.FacesConverter;
 import jakarta.inject.Inject;
 
-@FacesConverter(forClass = MotivoOs.class)
+@FacesConverter(forClass = MotivoOs.class, managed = true)
 public class MotivoOsConverter implements Converter {
 	
 	@Inject
