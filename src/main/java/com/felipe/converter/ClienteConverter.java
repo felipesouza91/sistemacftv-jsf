@@ -25,7 +25,6 @@ public class ClienteConverter implements Converter {
 		Cliente retorno = null;
 		if (value != null && !value.equals("")) {
 			retorno = clienteDao.getPorCodigo(Integer.parseInt(value));
-
 			if (retorno == null) {
 				FacesMessage msg = new FacesMessage(FacesMessage.SEVERITY_ERROR, "Cliente não existe", "Lancamento não existe");
 				throw new ConverterException(msg);

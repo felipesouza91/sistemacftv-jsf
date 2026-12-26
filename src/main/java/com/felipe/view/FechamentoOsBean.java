@@ -16,8 +16,8 @@ import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
+@Named
 @ViewScoped
-@FacesConfig
 public class FechamentoOsBean implements Serializable {
 
 	private static final long serialVersionUID = 1L;

@@ -30,6 +30,9 @@ public class DataConveterHtml5 implements Converter {
 
 	@Override
 	public String getAsString(FacesContext context, UIComponent componet, Object value) {
+		if (value == null ) {
+			return "";
+		}
 		return sdf.format((Date) value);
 	}
 

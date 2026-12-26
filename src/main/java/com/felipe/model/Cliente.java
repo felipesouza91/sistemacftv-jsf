@@ -6,11 +6,10 @@ import java.util.Collection;
 
 
 
-import org.hibernate.annotations.Cascade;
-
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -58,8 +57,7 @@ public class Cliente implements Serializable {
 	@JoinColumn(name = "bairro", referencedColumnName = "id", nullable = false)
 	private Bairro bairro;
 
-	@OneToMany(mappedBy = "cliente", cascade = { CascadeType.REMOVE })
-	// @LazyCollection(LazyCollectionOption.EXTRA)
+	@OneToMany(mappedBy = "cliente", cascade = { CascadeType.REMOVE }, fetch = FetchType.EAGER)
 	private Collection<Dvr> listDvr = new ArrayList<Dvr>();
 
 	public Cliente(Integer codigoService, String razaoSocial, String fantazia, String telefone1, String telefone2,

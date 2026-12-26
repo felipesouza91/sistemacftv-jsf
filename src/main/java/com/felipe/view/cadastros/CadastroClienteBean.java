@@ -14,7 +14,6 @@ import com.felipe.repository.CidadeRepository;
 import com.felipe.repository.ClienteRepository;
 import com.felipe.repository.OrdemServicoRepository;
 import com.felipe.util.FacesUtil;
-import com.felipe.util.Repositorios;
 import jakarta.annotation.PostConstruct;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.view.ViewScoped;
@@ -40,17 +39,19 @@ public class CadastroClienteBean implements Serializable {
 	@Inject
 	private OrdemServicoRepository ordemDao ;
 	
+
+	
 	private Cidade cidade;
 	private Cliente cliente = new Cliente();
 	private ArrayList<Bairro> listBairro = new ArrayList<Bairro>();
 	private List<Dvr> listDvr = new ArrayList<Dvr>();
 	private List<Cidade> listCidade = new ArrayList<Cidade>();
 	private List<OrdemServico> listOrdens = new ArrayList<OrdemServico>();
+	private OrdemServico osExcluir;
 
 
 	@PostConstruct
 	public void init() {
-		System.out.print("Aqui");
 		listCidade.addAll(cidadeRepository.getTodos());
 		preencheBairro();
 	}
@@ -65,12 +66,19 @@ public class CadastroClienteBean implements Serializable {
 			listBairro.clear();
 			preencheBairro();
 		} else {
+			
 			this.cliente = cliente;
 			this.listBairro.add(this.cliente.getBairro());
 			cidade = this.cliente.getBairro().getCidade();
-			this.listDvr.addAll(this.cliente.getListDvr());
+			this.listDvr.addAll(
+					cliente.getListDvr().stream()
+					.filter(item -> !listDvr.stream()
+									.anyMatch(dvr -> dvr.getId().equals(item.getId())
+											)
+									)
+					.toList()
+					);
 			listarOrdens();
-
 		}
 
 	}
@@ -92,6 +100,16 @@ public class CadastroClienteBean implements Serializable {
 	public void salvarCliente() {
 		clienteDao.salvar(this.cliente);
 		FacesUtil.addMensagem(FacesMessage.SEVERITY_INFO, "Cadastrado com sucesso!");
+	}
+	
+	public void excluir() {
+		try {
+			ordemDao.excluir(osExcluir);
+			FacesUtil.addMensagem(FacesMessage.SEVERITY_INFO, "Ordem de Serviço excluida com sucesso");
+			listOrdens = ordemDao.getTodosPorCliente(cliente);
+		} catch (Exception e) {
+			FacesUtil.addMensagem(FacesMessage.SEVERITY_ERROR, "Erro ao excluir ordem");
+		}
 	}
 
 	public List<Dvr> getListDvr() {
@@ -127,6 +145,9 @@ public class CadastroClienteBean implements Serializable {
 		if (cliente != null) {
 			listOrdens = ordemDao.getTodosPorCliente(cliente);
 		}
-
+	}
+	
+	public void setOsExcluir(OrdemServico osExcluir) {
+		this.osExcluir = osExcluir;
 	}
 }

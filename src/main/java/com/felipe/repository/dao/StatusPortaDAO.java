@@ -86,9 +86,9 @@ public class StatusPortaDAO implements StatusPortaRepository {
 		Root<StatusPortas> root = cq.from(StatusPortas.class);
 
 		Predicate serviceIsEqServiceCode = cb.equal(root.get("dvr").get("id"), c.getId());
-		cq.select(root).where(serviceIsEqServiceCode).orderBy(cb.asc(root.get("dataTest")));
+		cq.select(root).where(serviceIsEqServiceCode).orderBy(cb.asc(root.get("dataTeste")));
 
-		StatusPortas results = entityManager.createQuery(cq).getSingleResult();
+		StatusPortas results = entityManager.createQuery(cq).getSingleResultOrNull();
 		return results;
 		
 	}

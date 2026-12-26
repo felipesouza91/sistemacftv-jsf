@@ -37,7 +37,7 @@ public class FechamentoOs implements Serializable {
 
 	private String observcaoServico;
 
-	@OneToOne(cascade = { CascadeType.PERSIST, CascadeType.MERGE })
+	@OneToOne(cascade = { CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REMOVE })
 	@JoinColumn(name = "os", referencedColumnName = "id", nullable = false, unique = true)
 	private OrdemServico os;
 

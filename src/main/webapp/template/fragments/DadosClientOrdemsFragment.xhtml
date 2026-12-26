@@ -47,11 +47,11 @@
                                     <f:param name="codigoOs" value="#{os.id}" />
                                     <f:param name="codigoCliente" value="#{os.cliente.id}" />
                                 </h:link>
-                                <h:commandLink action="#{consultaOsBean.excluir}"
+                                <h:commandLink action="#{cadastroClienteBean.excluir}"
                                     rendered="#{request.isUserInRole('ADMINISTRADOR')}" class="btn p-1"
                                     title="Excluir ordem de serviço">
                                     <i data-feather="trash"></i>
-                                    <f:setPropertyActionListener value="#{os}" target="#{consultaOsBean.osExcluir}" />
+                                    <f:setPropertyActionListener value="#{os}" target="#{cadastroClienteBean.osExcluir}" />
                                 </h:commandLink>
                                 <h:link class="btn p-1" outcome="FechamentoOs" title="Fechamento de Os"
                                     rendered="#{empty os.fechamento}">

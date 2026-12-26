@@ -56,7 +56,7 @@ public class OrdemServico implements Serializable {
 	@Column(nullable = false)
 	private Date dataAbertura;
 
-	@OneToOne(cascade = { CascadeType.PERSIST, CascadeType.MERGE })
+	@OneToOne(cascade = { CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REMOVE })
 	@JoinColumn(name = "fechamento", referencedColumnName = "id")
 	private FechamentoOs fechamento;
 

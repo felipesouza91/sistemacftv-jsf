@@ -2,6 +2,10 @@ package com.felipe.view.cadastros;
 
 
 import java.io.Serializable;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.HexFormat;
 
 import com.felipe.model.PrivilegioUsuario;
 import com.felipe.model.Usuario;
@@ -36,10 +40,19 @@ public class CadastroUsuarioBean implements Serializable {
 	}
 
 	public void salvar() {
+		MessageDigest md;
+		try {
+			md = MessageDigest.getInstance("SHA-512");
+	        byte[] hash = md.digest(usuario.getSenha().getBytes(StandardCharsets.UTF_8));
+	        String encodePassword=  HexFormat.of().formatHex(hash);
+	        usuario.setSenha(encodePassword);
+			usuarioDao.salvar(this.usuario);
+			FacesUtil.addMensagem(FacesMessage.SEVERITY_INFO, "Usuário cadastrado com suscesso");
+		} catch (NoSuchAlgorithmException e) {
+			FacesUtil.addMensagem(FacesMessage.SEVERITY_INFO, "Erro ao cadastrar Usuário.");
 
-		usuarioDao.salvar(this.usuario);
+		}
 
-		FacesUtil.addMensagem(FacesMessage.SEVERITY_INFO, "Usuário cadastrado com suscesso");
 	}
 
 	public void novoUsuario() {

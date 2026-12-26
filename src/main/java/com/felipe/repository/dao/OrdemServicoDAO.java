@@ -67,7 +67,11 @@ public class OrdemServicoDAO implements OrdemServicoRepository {
 
 	@Override
 	public void excluir(OrdemServico c) {
-		entityManager.remove(c);
+		OrdemServico os = this.getPorCodigo(c.getId());
+		if ( os.getFechamento() != null) {			
+			entityManager.remove(os.getFechamento());
+		}
+		entityManager.remove(os);
 	}
 
 	@Override
@@ -119,7 +123,7 @@ public class OrdemServicoDAO implements OrdemServicoRepository {
 		Root<OrdemServico> root = cq.from(OrdemServico.class);
 
 		
-		Predicate client = cb.equal(root.get("client").get("id"), c.getId());
+		Predicate client = cb.equal(root.get("cliente").get("id"), c.getId());
 
 		cq.select(root).where(client);
 
