@@ -13,9 +13,12 @@ services:
   web:
     build:
       context: .
-      dockerfile: Dockerfiledev
+      dockerfile: Dockerfile
       args:
-        version: 1
+				- DATABASE_URL
+				- DATABASE_USER
+				- DATABASE_PASSWORD
+				- DATABASE_DRIVER
     volumes:
       - ./target/classes/:/extra_class_path
       - ./src/main/webapp:/webapp_dir

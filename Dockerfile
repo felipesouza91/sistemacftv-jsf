@@ -32,7 +32,7 @@ RUN echo \
 			roleNameCol=\"privilegio\"\
 			localDataSource=\"true\"\
 			dataSourceName=\"sistema\" />\
-	</Context>" > ./src/main/webapp/context.xml
+	</Context>" > ./src/main/webapp/META-INF/context.xml
 
 RUN mvn install 
 

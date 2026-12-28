@@ -4,9 +4,10 @@ import jakarta.annotation.Resource;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Produces;
 import liquibase.integration.jakarta.cdi.CDILiquibaseConfig;
-import liquibase.integration.jakarta.cdi.annotations.LiquibaseType;
+import liquibase.integration.jakarta.cdi.annotations.LiquibaseType; // <-- ATENÇÃO AQUI (.jakarta.)
 import liquibase.resource.ClassLoaderResourceAccessor;
 import liquibase.resource.ResourceAccessor;
+
 import javax.sql.DataSource;
 
 @ApplicationScoped
@@ -29,6 +30,13 @@ public class LiquibaseProducer {
     public DataSource createDataSource() {
         return sistema;
     }
+
+    //     @Produces
+    // @LiquibaseType
+    // public DataSource createDataSource() throws NamingException {
+    // 	InitialContext ctx = new InitialContext();
+    //     return (DataSource) ctx.lookup("java:comp/env/sistema");
+    // }
 
     @Produces
     @LiquibaseType

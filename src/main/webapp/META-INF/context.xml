@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Context>
   <Resource name="sistema" type="javax.sql.DataSource"
-     maxActive="100" maxIdle="30" maxWait="3200"
+     maxTotal="100" maxIdle="30" maxWaitMillis="320000"
      url="jdbc:postgresql://localhost:5432/sistema_cftv"
      driverClassName="org.postgresql.Driver"
      username="docker" password="docker" />

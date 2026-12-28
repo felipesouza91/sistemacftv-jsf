@@ -62,16 +62,19 @@
 	    <groupId>org.eclipse.yasson</groupId>
 	    <artifactId>yasson</artifactId>
 	    <version>3.0.7</version>
+	    <scope>compile</scope>
 	</dependency>
 	 <dependency>
         <groupId>org.liquibase</groupId>
         <artifactId>liquibase-core</artifactId>
         <version>5.0.4</version>
+        <scope>compile</scope>
     </dependency>
     <dependency>
         <groupId>org.liquibase</groupId>
         <artifactId>liquibase-cdi-jakarta</artifactId>
         <version>5.0.4</version>
+        <scope>compile</scope>
     </dependency>
     <dependency> <!-- Optional, only when <f:validateBean> or <f:validateWholeBean> is used. -->
       <groupId>org.hibernate.validator</groupId>
